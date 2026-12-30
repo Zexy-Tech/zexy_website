@@ -1,39 +1,16 @@
-# 🌍 Zexy Marketing & Onboarding Website
+# Zexy website
 
-## 📌 Project Overview
-The `zexy_website` serves fundamentally as the top-of-funnel conversion hub targeting digital brand awareness. It acts as the explicit landing portal onboarding Creators looking to scale operations, and Fans looking to discover platform utilities organically.
+The public site at https://zexy.live: static Next.js pages, one hand-written stylesheet, no tracking.
 
-**Target User**: Public / Unregistered Users
+- `lib/site.ts`: company details, contact email, Play Store link, grievance officer, list of legal pages
+- `lib/content.ts`: text for features, creator types, guides and questions. A new entry becomes a page and joins the sitemap
+- `components/ui.tsx`: header, footer and shared sections. `components/Screens.tsx`: drawn app screens
+- `app/`: pages. `next.config.ts` sends `zexy.live/@username` to the fan website
 
-## 🛠 Tech Stack
-- **Framework**: Next.js (Static Site Generation / ISR capabilities) or Astro (for max speed)
-- **Animations**: Framer Motion / GSAP
-- **Styling**: Tailwind CSS
-
-## ✨ Key Features
-- **Conversion Pipelines**: Distinct pathways organically wrapping "Become a Creator" tracking analytics directly.
-- **SEO Optimization**: High-performance semantic architecture defining rapid Time-to-Interactive bounds flawlessly.
-- **Showcase Engine**: Smooth staggered animations outlining the exact UI layouts of the Mobile and Consumer applications natively projecting trust securely.
-
-## 🏗 Architecture Role
-- Operates totally isolated. Only utilizes highly cached `/public` API endpoints tracking top-creator leaderboards optionally driving high conversion metrics.
-
-## 📂 Basic Folder Structure
-```text
-zexy_website/
-├── src/
-│   ├── pages/            # SEO indexed routes (/creators, /pricing, /about)
-│   ├── components/       # Heavy animation-first landing sections natively
-│   └── styles/           # Core brand identity bounds tracking strictly.
-└── public/               # High-res marketing media outputs.
+```bash
+npm install
+npm run dev
+npm run lint && npm run build
 ```
 
-## 🚀 Setup Instructions
-1. **Dependencies**: `npm install`
-2. **Boot**: `npm run dev`
-
-## 🔌 API & Integration Notes
-- Entirely unauthenticated read-only pipelines optionally projecting top trending Creator usernames organically tracking platform health effectively.
-
-## 🔮 Future Scope
-- Implementation of an expansive Blog sub-directory outlining marketing strategies aiding Creators dynamically.
+Only describe what the product does today. When payments start, update `Status` in `components/ui.tsx`, `/pricing`, the FAQs, `/refund-policy`, `/terms-of-service` and `/creator-terms`.

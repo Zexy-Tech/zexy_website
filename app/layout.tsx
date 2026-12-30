@@ -1,53 +1,34 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Outfit } from "next/font/google";
+import { Footer, Header } from "@/components/ui";
+import { SITE, meta } from "@/lib/site";
 import "./globals.css";
 
+const outfit = Outfit({ subsets: ["latin"], variable: "--display" });
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
 export const metadata: Metadata = {
-  title: "Zexy.live — Turn Followers Into Income",
-  description:
-    "Zexy is a creator monetization platform. Earn through subscriptions, live streams, paid messaging, and 1:1 calls. Start for free.",
-  keywords: [
-    "creator monetization",
-    "creator economy",
-    "fan subscription",
-    "live streaming income",
-    "paid messaging",
-    "creator platform",
-  ],
-  openGraph: {
-    title: "Zexy.live — Turn Followers Into Income",
-    description:
-      "Earn from subscriptions, live streams, paid messages, and 1:1 calls. The monetization engine for creators.",
-    type: "website",
-    url: "https://zexy.live",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Zexy.live — Turn Followers Into Income",
-    description:
-      "Earn from subscriptions, live streams, paid messages, and 1:1 calls.",
-  },
+  ...meta(
+    "/",
+    "",
+    "Zexy is a membership platform for creators in India. Share subscriber-only posts, go live and message the fans who care most. Free to start.",
+  ),
+  metadataBase: new URL(SITE),
+  title: { default: "Zexy: memberships for creators and their fans", template: "%s | Zexy" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body style={{ margin: 0, padding: 0 }}>{children}</body>
+    <html lang="en-IN" className={outfit.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="skip">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
