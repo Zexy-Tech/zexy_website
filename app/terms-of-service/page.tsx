@@ -1,58 +1,100 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ADDRESS, COMPANY, GRIEVANCE_OFFICER, LegalPage, List, Mail, Section } from "@/components/LegalPage";
+
+export const metadata: Metadata = { title: "Terms of Service | Zexy" };
+
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-background text-on-background">
-      <div className="max-w-4xl mx-auto px-6 py-16">
-        <h1 className="text-4xl font-bold mb-8">Terms of Service</h1>
-        
-        <div className="space-y-6 text-on-surface-variant">
-          <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">1. Acceptance of Terms</h2>
-            <p>By accessing and using Zexy, you accept and agree to be bound by the terms and provision of this agreement.</p>
-          </section>
+    <LegalPage title="Terms of Service">
+      <Section title="1. The agreement">
+        <p>
+          These terms are between you and {COMPANY} (&quot;Zexy&quot;, &quot;we&quot;). By creating an account or using
+          Zexy you agree to them and to our{" "}
+          <Link href="/privacy-policy" className="underline">
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </Section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">2. Use License</h2>
-            <p>Permission is granted to temporarily download one copy of the materials (information or software) on Zexy for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:</p>
-            <ul className="list-disc list-inside space-y-2 mt-2">
-              <li>Modify or copy the materials</li>
-              <li>Use the materials for any commercial purpose or for any public display</li>
-              <li>Attempt to decompile or reverse engineer any software contained on Zexy</li>
-              <li>Remove any copyright or other proprietary notations from the materials</li>
-              <li>Transfer the materials to another person or &quot;mirror&quot; the materials on any other server</li>
-            </ul>
-          </section>
+      <Section title="2. Your account">
+        <p>
+          You must be at least 18 and give accurate details. Accounts are personal: you are responsible for what happens
+          on yours and for keeping your Google account secure.
+        </p>
+      </Section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">3. Disclaimer</h2>
-            <p>The materials on Zexy are provided on an &apos;as is&apos; basis. Zexy makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
-          </section>
+      <Section title="3. Your content">
+        <p>
+          You own what you post. You allow us to store, process and show it so that Zexy can work as intended, for as
+          long as it is on Zexy. You must have the rights to everything you post, and the consent of everyone shown in
+          it.
+        </p>
+      </Section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">4. Limitations</h2>
-            <p>In no event shall Zexy or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Zexy.</p>
-          </section>
+      <Section title="4. What is not allowed">
+        <List
+          items={[
+            "Any sexual or exploitative content involving minors. We remove it and report it to the authorities.",
+            "Pornography or sexually explicit content, and offering sexual services.",
+            "Private or intimate images shared without consent, including edited or AI-generated ones.",
+            "Harassment, hate, threats, or content that promotes violence or self-harm.",
+            "Pretending to be someone else, scams, spam and misleading offers.",
+            "Content that infringes copyright or breaks any law.",
+            "Copying, recording or resharing a creator's content without permission.",
+            "Trying to break, overload, scrape or get around the security of Zexy.",
+          ]}
+        />
+      </Section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">5. Accuracy of Materials</h2>
-            <p>The materials appearing on Zexy could include technical, typographical, or photographic errors. Zexy does not warrant that any of the materials on Zexy are accurate, complete, or current. Zexy may make changes to the materials contained on Zexy at any time without notice.</p>
-          </section>
+      <Section title="5. Reports and enforcement">
+        <p>
+          You can report a post or account inside Zexy, or write to <Mail />. We review reports and may remove content or
+          suspend or delete accounts that break these terms or the law. If you think we made a mistake, write to us and
+          we will look again.
+        </p>
+      </Section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">6. Links</h2>
-            <p>Zexy has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by Zexy of the site. Use of any such linked website is at the user&apos;s own risk.</p>
-          </section>
+      <Section title="6. Copyright complaints">
+        <p>
+          Send us a link to the content, proof that the work is yours and your contact details at <Mail />.
+        </p>
+      </Section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">7. Modifications</h2>
-            <p>Zexy may revise these terms of service for its website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these terms of service.</p>
-          </section>
+      <Section title="7. Subscriptions and payments">
+        <p>
+          Paid features are not available yet. We will publish prices, payment and refund terms here before they start.
+        </p>
+      </Section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">8. Governing Law</h2>
-            <p>These terms and conditions are governed by and construed in accordance with the laws of India, and you irrevocably submit to the exclusive jurisdiction of the courts in that location.</p>
-          </section>
-        </div>
-      </div>
-    </div>
+      <Section title="8. Leaving Zexy">
+        <p>
+          You can{" "}
+          <Link href="/delete-account" className="underline">
+            delete your account
+          </Link>{" "}
+          at any time.
+        </p>
+      </Section>
+
+      <Section title="9. Our responsibility">
+        <p>
+          Creators, not Zexy, are responsible for what they post. We provide Zexy as it is and cannot promise that it
+          will always be available or free of errors. To the extent the law allows, we are not liable for indirect
+          losses. Nothing here limits rights you have by law.
+        </p>
+      </Section>
+
+      <Section title="10. Changes, law and contact">
+        <p>
+          We will post changes here and update the date above. The laws of India apply, and Indian courts have
+          jurisdiction.
+        </p>
+        <p>
+          Grievance officer: {GRIEVANCE_OFFICER}, {COMPANY}, {ADDRESS}. Email: <Mail />
+        </p>
+      </Section>
+    </LegalPage>
   );
 }

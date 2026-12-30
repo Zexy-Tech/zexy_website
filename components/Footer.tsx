@@ -10,8 +10,7 @@ const footerLinks = {
   Legal: [
     { label: "Privacy", href: "/privacy-policy" },
     { label: "Terms", href: "/terms-of-service" },
-    { label: "Cookie Policy", href: "#" },
-    { label: "GDPR", href: "#" },
+    { label: "Delete Account", href: "/delete-account" },
   ],
 };
 
