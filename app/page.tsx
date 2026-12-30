@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Phone, Screen } from "@/components/Screens";
-import { Closing, Facets, Faqs, JsonLd, Link, LinkList, Status } from "@/components/ui";
+import { Closing, Logo, Faqs, JsonLd, Link, LinkList, Status } from "@/components/ui";
 import { FAQS, FEATURES, GUIDES, NICHES } from "@/lib/content";
 import { ADDRESS, COMPANY, EMAIL, FAN_SITE, SITE, meta } from "@/lib/site";
 
@@ -35,7 +35,7 @@ export default function Home() {
       />
 
       <section className="hero">
-        <Facets className="facets" />
+        <Logo className="mark" />
         <div className="wrap">
           <div>
             <h1>Give your biggest fans a place of their own</h1>

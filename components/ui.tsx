@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import NextLink from "next/link";
 import { ADDRESS, COMPANY, FAN_SITE, LEGAL, SITE, mailto } from "@/lib/site";
 import { FEATURES, GUIDES, NICHES, type Block, type Faq } from "@/lib/content";
+import logo from "@/public/zexy_logo_nobg.png";
 import Menu from "./Menu";
 
 /** Pages are static and quick to open, so links don't download other pages in advance. */
@@ -9,19 +11,9 @@ export const Link = (props: { href: string; className?: string; children: ReactN
   <NextLink prefetch={false} {...props} />
 );
 
-/** The Zexy mark, drawn from the logo's facets. */
-export const Facets = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="99 104 791 508" aria-hidden="true">
-    <path fill="#5fe9fb" d="M114 104h498L466 216z" />
-    <path fill="#1f93ee" d="M114 104l352 112-76 60h-98z" />
-    <path fill="#29b6f0" d="M668 104h206L374 485l128-251z" />
-    <path fill="#12dcff" d="M502 234L374 485l-250 44z" />
-    <path fill="#0a45b8" d="M124 529l250-44-82 64H99z" />
-    <path fill="#0a2f8c" d="M574 391L357 546h104l146-54z" />
-    <path fill="#6db2ff" d="M574 391l315 3-282 98z" />
-    <path fill="#0a6cf5" d="M607 492l282-98-251 218z" />
-    <path fill="#04218a" d="M461 546l146-54 31 120z" />
-  </svg>
+/** The Zexy mark. Decorative: the brand name or a heading always sits next to it. */
+export const Logo = ({ className }: { className?: string }) => (
+  <Image src={logo} alt="" className={className} sizes={className ? "(max-width: 860px) 420px, 900px" : "32px"} />
 );
 
 export const JsonLd = ({ data }: { data: object }) => (
@@ -35,7 +27,7 @@ export const JsonLd = ({ data }: { data: object }) => (
 
 const Brand = () => (
   <Link href="/" className="brand">
-    <Facets />
+    <Logo />
     zexy
   </Link>
 );
@@ -117,7 +109,7 @@ export function PageTop({
   const crumbs: [string, string][] = [["/", "Home"], ...trail, [path, title]];
   return (
     <div className="page-top">
-      <Facets className="facets" />
+      <Logo className="mark" />
       <div className="wrap">
         <nav aria-label="Breadcrumb">
           <ol className="crumbs">
@@ -212,7 +204,7 @@ export const Closing = ({
   text = "Start with the Zexy Creator app, or find someone worth joining.",
 }) => (
   <section className="closing band">
-    <Facets className="facets" />
+    <Logo className="mark" />
     <div className="wrap">
       <h2>{title}</h2>
       <p className="lead">{text}</p>

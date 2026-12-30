@@ -189,9 +189,9 @@ svg {
   color: var(--ink);
   text-decoration: none;
 }
-.brand svg {
-  width: 36px;
-  height: 24px;
+.brand img {
+  width: 32px;
+  height: 32px;
 }
 .menu nav {
   display: flex;
@@ -264,7 +264,7 @@ svg {
   background: linear-gradient(115deg, #0a3fd0, #0b6cf5 60%, #14a3f5);
   color: #fff;
 }
-.hero .facets {
+.hero .mark {
   position: absolute;
   left: calc(50% + 30px);
   top: -8%;
@@ -302,7 +302,7 @@ svg {
     border-bottom: 0;
     border-radius: 34px 34px 0 0;
   }
-  .hero .facets {
+  .hero .mark {
     inset: auto -34% -50px auto;
     height: 420px;
   }
@@ -667,7 +667,7 @@ svg {
   color: #fff;
   padding-block: 28px clamp(44px, 6vw, 76px);
 }
-.page-top .facets {
+.page-top .mark {
   position: absolute;
   left: calc(50% + 140px);
   top: -30%;
@@ -689,7 +689,7 @@ svg {
   margin-top: 28px;
 }
 @media (max-width: 1000px) {
-  .page-top .facets {
+  .page-top .mark {
     opacity: 0.16;
   }
 }
@@ -788,7 +788,7 @@ svg {
   background: var(--blue);
   color: #fff;
 }
-.closing .facets {
+.closing .mark {
   position: absolute;
   right: -3%;
   top: -25%;
@@ -806,7 +806,7 @@ svg {
   margin: 14px 0 26px;
 }
 @media (max-width: 1000px) {
-  .closing .facets {
+  .closing .mark {
     opacity: 0.22;
   }
 }
