@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export const COMPANY = "Adysun Ventures Pvt. Ltd.";
 export const ADDRESS = "Workplex, S no 47, Near Bhapkar Petrol Pump, Pune, Maharashtra - 411009";
-export const EMAIL = "support@zexy.live";
+export const EMAIL = "hivirajkadam@gmail.com";
 
 export const Mail = () => (
   <a href={`mailto:${EMAIL}`} className="underline">
