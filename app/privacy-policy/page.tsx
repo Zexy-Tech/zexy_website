@@ -53,7 +53,7 @@ export default function PrivacyPolicy() {
             "Creator profiles and public posts can be seen by anyone. Subscribers-only posts can be seen by subscribers.",
             "Creators can see the profile, subscription and activity of fans who subscribe to or message them.",
             "Messages can be seen by the two people in them, and by our team where needed to investigate a report or meet a legal duty.",
-            "Service providers that process data for us: Google (sign-in, notifications and real-time updates), LiveKit (live video), Apify (public social media statistics), and our hosting, backup and error-monitoring providers.",
+            "Service providers that process data for us: Google (sign-in, notifications and real-time updates), LiveKit (live video), Apify (public social media statistics), and our hosting and backup providers.",
             "Authorities, when the law requires it.",
           ]}
         />
