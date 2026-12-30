@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 
-/** TODO before publishing: fill these in. Indian IT Rules 2021 require a named grievance officer. */
-export const COMPANY = "[LEGAL COMPANY NAME]";
-export const ADDRESS = "[REGISTERED ADDRESS]";
-export const GRIEVANCE_OFFICER = "[GRIEVANCE OFFICER NAME]";
+export const COMPANY = "Adysun Ventures Pvt. Ltd.";
+export const ADDRESS = "Workplex, S no 47, Near Bhapkar Petrol Pump, Pune, Maharashtra - 411009";
 export const EMAIL = "support@zexy.live";
 
 export const Mail = () => (

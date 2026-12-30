@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ADDRESS, COMPANY, GRIEVANCE_OFFICER, LegalPage, List, Mail, Section } from "@/components/LegalPage";
+import { ADDRESS, COMPANY, LegalPage, List, Mail, Section } from "@/components/LegalPage";
 
 export const metadata: Metadata = { title: "Privacy Policy | Zexy" };
 
@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
       <Section title="10. Changes and contact">
         <p>We will post changes on this page and update the date above.</p>
         <p>
-          Grievance officer: {GRIEVANCE_OFFICER}, {COMPANY}, {ADDRESS}. Email: <Mail />
+          Questions and complaints: {COMPANY}, {ADDRESS}. Email: <Mail />
         </p>
       </Section>
     </LegalPage>

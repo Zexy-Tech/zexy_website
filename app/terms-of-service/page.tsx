@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ADDRESS, COMPANY, GRIEVANCE_OFFICER, LegalPage, List, Mail, Section } from "@/components/LegalPage";
+import { ADDRESS, COMPANY, LegalPage, List, Mail, Section } from "@/components/LegalPage";
 
 export const metadata: Metadata = { title: "Terms of Service | Zexy" };
 
@@ -92,7 +92,7 @@ export default function TermsOfService() {
           jurisdiction.
         </p>
         <p>
-          Grievance officer: {GRIEVANCE_OFFICER}, {COMPANY}, {ADDRESS}. Email: <Mail />
+          Questions and complaints: {COMPANY}, {ADDRESS}. Email: <Mail />
         </p>
       </Section>
     </LegalPage>
