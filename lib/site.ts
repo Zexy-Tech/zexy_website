@@ -9,7 +9,7 @@ export const COMPANY = "Adysun Ventures Pvt. Ltd.";
 export const ADDRESS = "Workplex, S no 47, Near Bhapkar Petrol Pump, Pune, Maharashtra - 411009";
 export const EMAIL = "hivirajkadam@gmail.com";
 /** The IT Rules ask for the officer's name here. */
-export const GRIEVANCE_OFFICER = "The Grievance Officer";
+export const GRIEVANCE_OFFICER = "Viraj Kadam, Grievance Officer";
 
 export const mailto = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 
