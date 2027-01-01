@@ -8,7 +8,7 @@ import {
   LinkList,
   ListData,
   PageTop,
-  Slider,
+  PlayButton,
   Status,
   Table,
 } from "@/components/ui";
@@ -27,9 +27,7 @@ export default function Features() {
   return (
     <>
       <PageTop title={TITLE} lead={LEAD} path="/features">
-        <Link href="/download" className="btn light">
-          Get the creator app
-        </Link>
+        <PlayButton />
         <Link href="/pricing" className="btn line">
           What it costs
         </Link>
@@ -41,14 +39,21 @@ export default function Features() {
       </section>
       <section className="band tint">
         <div className="wrap">
-          <Head title="A look at each one">Swipe or scroll sideways to move through the screens.</Head>
-          <Slider label="Feature screens" wide>
-            {(["plans", "posts", "live", "messages", "products", "insights"] as const).map((art) => (
-              <li key={art}>
-                <Screen art={art} />
-              </li>
+          <Head title="A look at each one" />
+          <div className="showcase">
+            {FEATURES.filter((f) => f.slug !== "creator-profile" && f.slug !== "content-protection").map((f, i) => (
+              <div key={f.slug} className={i % 2 ? "split flip" : "split"}>
+                <div>
+                  <h3>{f.name}</h3>
+                  <p className="lead">{f.description}</p>
+                  <Link href={`/features/${f.slug}`} className="more">
+                    How {f.name.toLowerCase()} {f.name.endsWith("s") ? "work" : "works"}
+                  </Link>
+                </div>
+                <Screen art={f.art} />
+              </div>
             ))}
-          </Slider>
+          </div>
         </div>
       </section>
       <section className="wrap band">

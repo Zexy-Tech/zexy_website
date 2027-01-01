@@ -1,5 +1,5 @@
 import { Screen } from "@/components/Screens";
-import { Cards, Closing, Facts, FaqSection, Head, Link, PageTop, Table } from "@/components/ui";
+import { Cards, Closing, Facts, FanButton, FaqSection, Head, Link, PageTop, Table } from "@/components/ui";
 import { FAQS } from "@/lib/content";
 import { FAN_SITE, meta } from "@/lib/site";
 
@@ -15,9 +15,7 @@ export default function Fans() {
   return (
     <>
       <PageTop title={TITLE} lead={LEAD} path="/fans">
-        <a href={`${FAN_SITE}/creators`} className="btn light">
-          Find creators
-        </a>
+        <FanButton />
         <Link href="/safety" className="btn line">
           How we keep you safe
         </Link>

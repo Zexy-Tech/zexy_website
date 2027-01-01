@@ -4,20 +4,22 @@ import {
   Cards,
   Closing,
   Facts,
+  FanButton,
   FaqSection,
+  GetApps,
   Head,
   JsonLd,
   Link,
   LinkList,
-  NicheSlider,
-  Slider,
+  NicheGrid,
+  PlayButton,
   Status,
   Steps,
   Table,
   Tabs,
 } from "@/components/ui";
 import { FAQS, FEATURES, GUIDES } from "@/lib/content";
-import { ADDRESS, COMPANY, EMAIL, FAN_SITE, SITE, meta } from "@/lib/site";
+import { ADDRESS, COMPANY, EMAIL, SITE, meta } from "@/lib/site";
 
 const TITLE = "Zexy: memberships for creators and their fans";
 export const metadata: Metadata = {
@@ -60,12 +62,8 @@ export default function Home() {
               people who care most about your work.
             </p>
             <div className="btns">
-              <Link href="/download" className="btn light">
-                Start as a creator
-              </Link>
-              <a href={`${FAN_SITE}/creators`} className="btn line">
-                Find creators
-              </a>
+              <PlayButton />
+              <FanButton />
             </div>
             <p className="note">Free for creators and fans aged 18 and over. The profile shown is an example.</p>
           </div>
@@ -85,7 +83,11 @@ export default function Home() {
         />
       </section>
 
-      <section className="wrap after">
+      <div className="tint">
+        <GetApps />
+      </div>
+
+      <section className="wrap band">
         <Head title="Everything a small, loyal community needs">
           Eight tools in one app. Open any of them to see what it does, how to set it up and where its limits are.
         </Head>
@@ -107,14 +109,24 @@ export default function Home() {
 
       <section className="band tint">
         <div className="wrap">
-          <Head title="See inside Zexy">Swipe or scroll sideways. These drawings show sample content.</Head>
-          <Slider label="Screens from Zexy" wide>
-            {(["plans", "posts", "insights", "products"] as const).map((art) => (
+          <Head title="See inside Zexy">These drawings show sample content.</Head>
+          <ul className="gallery">
+            {(
+              [
+                ["plans", "Plans fans can join", "memberships"],
+                ["insights", "Know when to post", "audience-insights"],
+                ["posts", "Posts for the right people", "exclusive-posts"],
+                ["products", "Show what you make", "products"],
+              ] as const
+            ).map(([art, title, slug]) => (
               <li key={art}>
+                <h3>
+                  <Link href={`/features/${slug}`}>{title}</Link>
+                </h3>
                 <Screen art={art} />
               </li>
             ))}
-          </Slider>
+          </ul>
         </div>
       </section>
 
@@ -187,7 +199,7 @@ export default function Home() {
           <Head title="Made for people who make things">
             Post ideas, sample plans and a weekly routine for your kind of work.
           </Head>
-          <NicheSlider />
+          <NicheGrid />
         </div>
       </section>
 

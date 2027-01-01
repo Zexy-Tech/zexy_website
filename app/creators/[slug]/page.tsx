@@ -1,6 +1,6 @@
 import {
   Blocks,
-  CardSlider,
+  Cards,
   Closing,
   FaqSection,
   Head,
@@ -9,6 +9,7 @@ import {
   OnThisPage,
   PageTop,
   Photo,
+  PlayButton,
   Steps,
   Table,
 } from "@/components/ui";
@@ -36,9 +37,7 @@ export default async function Niche(props: Props) {
   return (
     <>
       <PageTop title={n.title} lead={n.intro} path={`/creators/${n.slug}`} trail={[["/creators", "For creators"]]}>
-        <Link href="/download" className="btn light">
-          Get the creator app
-        </Link>
+        <PlayButton />
         <Link href="/how-it-works" className="btn line">
           How it works
         </Link>
@@ -55,7 +54,7 @@ export default async function Niche(props: Props) {
       <section className="band tint">
         <div className="wrap">
           <Head title="Six post ideas to start with">Each one fits Zexy’s formats and takes less than an hour.</Head>
-          <CardSlider label="Post ideas" cards={extra.ideas} />
+          <Cards cards={extra.ideas} />
         </div>
       </section>
       <section className="wrap band">

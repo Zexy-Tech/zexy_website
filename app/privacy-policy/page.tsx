@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
 ["Details you must give: name, mobile number, city, date of birth and gender.", "To complete your profile, check that you are 18 or over, and give creators a summary of their audience."],
 ["Optional details: username, photo, state, country, introduction, category and social media links.", "To show your profile and help fans find creators."],
 ["What you create: posts, photos, videos, audio, products and messages.", "To store it and show it to the people you choose."],
-["What you do: memberships, likes, saved items, posts you open, live streams you join and when you sign in.", "To give you access, show creators how their fans take part, and keep a history of activity."],
+["What you do: memberships, likes, saved items, posts you open, live streams you join, when you sign in and out, and changes to your account, settings and posts. For messages, this history records that you sent, edited or deleted one and to whom, never the text.", "To give you access, show creators how their fans take part, and keep a history of activity."],
 ["Device and login data: IP address, device and browser type, login times and notification tokens.", "To keep accounts secure, show your active sessions and send notifications."],
 ["Public follower counts and profile details from social accounts you link.", "To show them on your creator profile."],
 ["Reports and complaints, sent by you or about you, and messages to our support team.", "To review them, prevent abuse and reply. When an urgent report arrives, our team gets an alert that says only how many are waiting."],

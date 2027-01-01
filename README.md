@@ -6,7 +6,7 @@ The public site at https://zexy.live: static Next.js pages, one hand-written sty
 - `lib/content.ts`: text for features, creator types, guides and questions. A new entry becomes a page and joins the sitemap
 - `lib/extras.ts`: the second half of those pages (facts, ideas, checklists, more questions) and the explanations under each policy. Every entry in `content.ts` and `LEGAL` needs one. Keep the policy answers in step with the policies
 - `lib/pages.ts`: every page, used by the sitemap and the share images. Add new pages here
-- `components/ui.tsx`: header, footer and shared sections, including sliders, tabs and checklists that need no JavaScript. `components/Icon.tsx`: icons, and which page gets which. `components/Screens.tsx`: drawn app screens
+- `components/ui.tsx`: header, footer and shared sections, including photo grids, tabs and checklists that need no JavaScript. Nothing on the site scrolls sideways. `components/Icon.tsx`: icons, and which page gets which. `components/Screens.tsx`: drawn app screens
 - `app/`: pages. `app/og`: draws one share image per page
 - `public/photos/`: CC0 or public domain photos from Wikimedia Commons; `zexy_api/seed_demo/manifest.json` has each source. `stage.svg` is our own drawing
 - `scripts/static.mjs`: runs after the build and removes all JavaScript from `out/`, so a page that needs client code will not work here. It also fails the build on a broken link, `#anchor` or image

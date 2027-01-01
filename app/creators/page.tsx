@@ -8,8 +8,9 @@ import {
   Link,
   LinkList,
   ListData,
-  NicheSlider,
+  NicheGrid,
   PageTop,
+  PlayButton,
   Status,
   Table,
 } from "@/components/ui";
@@ -28,9 +29,7 @@ export default function Creators() {
   return (
     <>
       <PageTop title={TITLE} lead={LEAD} path="/creators">
-        <Link href="/download" className="btn light">
-          Get the creator app
-        </Link>
+        <PlayButton />
         <Link href="/how-it-works" className="btn line">
           How it works
         </Link>
@@ -96,7 +95,7 @@ export default function Creators() {
       </section>
       <section className="wrap band">
         <Head title="Advice for your kind of work">Post ideas, sample plans, a weekly routine and answers.</Head>
-        <NicheSlider />
+        <NicheGrid />
       </section>
       <section className="band tint">
         <div className="wrap">

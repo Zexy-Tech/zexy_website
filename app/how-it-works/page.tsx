@@ -9,6 +9,7 @@ import {
   LinkList,
   OnThisPage,
   PageTop,
+  PlayButton,
   Steps,
   Table,
   anchor,
@@ -87,9 +88,7 @@ export default function HowItWorks() {
   return (
     <>
       <PageTop title={TITLE} lead={LEAD} path="/how-it-works">
-        <Link href="/download" className="btn light">
-          Start as a creator
-        </Link>
+        <PlayButton />
         <a href="#if-you-are-a-fan" className="btn line">
           I am a fan
         </a>

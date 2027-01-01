@@ -1,4 +1,16 @@
-import { Cards, Closing, FaqSection, Head, Link, PageTop, Status, Steps, Table } from "@/components/ui";
+import {
+  Cards,
+  Closing,
+  FanButton,
+  FaqSection,
+  Head,
+  Link,
+  PageTop,
+  PlayButton,
+  Status,
+  Steps,
+  Table,
+} from "@/components/ui";
 import { meta } from "@/lib/site";
 
 const TITLE = "Zexy is free today";
@@ -32,9 +44,8 @@ export default function Pricing() {
   return (
     <>
       <PageTop title={TITLE} lead={LEAD} path="/pricing">
-        <Link href="/download" className="btn light">
-          Start free
-        </Link>
+        <PlayButton />
+        <FanButton />
         <Link href="/features" className="btn line">
           See all features
         </Link>

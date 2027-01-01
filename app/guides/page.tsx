@@ -6,10 +6,9 @@ import {
   Link,
   LinkList,
   ListData,
-  NicheSlider,
+  NicheGrid,
   PageTop,
   Photo,
-  Slider,
   Steps,
 } from "@/components/ui";
 import { GUIDES } from "@/lib/content";
@@ -29,7 +28,7 @@ export default function Guides() {
       <ListData name={TITLE} links={GUIDES.map((g) => ({ path: `/guides/${g.slug}`, name: g.title }))} />
       <section className="wrap after">
         <Head title="All guides" />
-        <Slider label="Guides">
+        <ul className="photos">
           {GUIDES.map((g) => (
             <li key={g.slug}>
               <Link href={`/guides/${g.slug}`} className="photo-card">
@@ -43,7 +42,7 @@ export default function Guides() {
               </Link>
             </li>
           ))}
-        </Slider>
+        </ul>
       </section>
       <section className="band navy">
         <div className="wrap">
@@ -60,7 +59,7 @@ export default function Guides() {
       </section>
       <section className="wrap band">
         <Head title="Advice by type of creator" />
-        <NicheSlider />
+        <NicheGrid />
       </section>
       <section className="band tint">
         <div className="wrap">

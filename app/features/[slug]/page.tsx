@@ -10,6 +10,7 @@ import {
   Link,
   LinkList,
   PageTop,
+  PlayButton,
   Steps,
 } from "@/components/ui";
 import { FEATURES, NICHES } from "@/lib/content";
@@ -36,9 +37,7 @@ export default async function Feature(props: Props) {
   return (
     <>
       <PageTop title={f.title} lead={f.intro} path={`/features/${f.slug}`} trail={[["/features", "Features"]]}>
-        <Link href="/download" className="btn light">
-          Start as a creator
-        </Link>
+        <PlayButton />
         <a href="#questions" className="btn line">
           Common questions
         </a>

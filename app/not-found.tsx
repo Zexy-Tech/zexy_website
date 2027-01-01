@@ -1,4 +1,4 @@
-import { Head, Link, LinkList, NicheSlider, PageTop } from "@/components/ui";
+import { Head, Link, LinkList, NicheGrid, PageTop } from "@/components/ui";
 
 export const metadata = {
   title: "Page not found",
@@ -29,7 +29,7 @@ export default function NotFound() {
       </section>
       <section className="wrap after">
         <Head title="Made for people who make things" />
-        <NicheSlider />
+        <NicheGrid />
       </section>
     </>
   );

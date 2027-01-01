@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ADDRESS, COMPANY, FAN_SITE, LEGAL, SITE, mailto } from "@/lib/site";
+import { ADDRESS, COMPANY, FAN_SITE, LEGAL, PLAY_URL, SITE, mailto } from "@/lib/site";
 import { FEATURES, GUIDES, NICHES, type Block, type Faq } from "@/lib/content";
 import { NICHE_EXTRA } from "@/lib/extras";
 import { Icon, pageIcon, type IconName } from "./Icon";
@@ -15,6 +15,51 @@ export const JsonLd = ({ data }: { data: object }) => (
       __html: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c"),
     }}
   />
+);
+
+/** Google's own badge, unchanged as its rules ask. Without a store link it becomes a plain button to the download page. */
+export const PlayButton = () =>
+  PLAY_URL ? (
+    <a href={PLAY_URL} className="store">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/google-play.webp" alt="Get the Zexy Creator app on Google Play" width={564} height={168} />
+    </a>
+  ) : (
+    <Link href="/download" className="btn light">
+      Get the creator app
+    </Link>
+  );
+
+export const FanButton = () => (
+  <a href={`${FAN_SITE}/creators`} className="store fan">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/logo.webp" alt="" width={30} height={30} />
+    <span>
+      <small>Open in your browser</small>
+      Zexy fan app
+    </span>
+  </a>
+);
+
+/** Both apps side by side, each saying who it is for. */
+export const GetApps = () => (
+  <section className="wrap band">
+    <Head title="Get Zexy">One app for people who create, one for people who follow. Both are free.</Head>
+    <ul className="cards apps">
+      <li>
+        <Icon name="video" />
+        <h3>I am a creator</h3>
+        <p>Install Zexy Creator on your Android phone to post, go live and message your subscribers.</p>
+        <PlayButton />
+      </li>
+      <li>
+        <Icon name="heart" />
+        <h3>I am a fan</h3>
+        <p>Open the fan app in your phone’s browser. There is nothing to install.</p>
+        <FanButton />
+      </li>
+    </ul>
+  </section>
 );
 
 const Brand = () => (
@@ -57,6 +102,8 @@ export const Footer = () => (
         <div>
           <Brand />
           <p>Memberships for creators and the fans who care most.</p>
+          <PlayButton />
+          <FanButton />
         </div>
         <FooterList title="Features" links={FEATURES.map((f) => [`/features/${f.slug}`, f.name])} />
         <FooterList title="Made for" links={NICHES.map((n) => [`/creators/${n.slug}`, n.name])} />
@@ -251,25 +298,6 @@ export const Cards = ({ cards }: { cards: Card[] }) => (
   </ul>
 );
 
-/** Sideways list in plain CSS: swipe, scroll or use the arrow keys. Browsers that can, add buttons and dots. */
-export const Slider = ({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) => (
-  <div className="rail">
-    <ul className={wide ? "slider wide" : "slider"} aria-label={label} tabIndex={0}>
-      {children}
-    </ul>
-  </div>
-);
-
-export const CardSlider = ({ label, cards }: { label: string; cards: Card[] }) => (
-  <Slider label={label}>
-    {cards.map((card) => (
-      <li key={card[1]} className="card">
-        <CardBody card={card} />
-      </li>
-    ))}
-  </Slider>
-);
-
 export type Shot = { photo: string; alt: string };
 export const Photo = ({ photo, alt }: Shot) => (
   // eslint-disable-next-line @next/next/no-img-element
@@ -277,8 +305,8 @@ export const Photo = ({ photo, alt }: Shot) => (
 );
 
 /** Creator types with photos. */
-export const NicheSlider = () => (
-  <Slider label="Types of creator">
+export const NicheGrid = () => (
+  <ul className="photos">
     {NICHES.map((n) => (
       <li key={n.slug}>
         <Link href={`/creators/${n.slug}`} className="photo-card">
@@ -290,7 +318,7 @@ export const NicheSlider = () => (
         </Link>
       </li>
     ))}
-  </Slider>
+  </ul>
 );
 
 export const Facts = ({ facts }: { facts: [value: string, label: string][] }) => (
@@ -351,8 +379,8 @@ export const Tabs = ({ name, tabs }: { name: string; tabs: [title: string, body:
 );
 
 export const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
-  <div className="scroll" tabIndex={0} role="region" aria-label={head.filter(Boolean).join(", ")}>
-    <table>
+  <div className="scroll">
+    <table className={head.length > 2 ? "stack" : undefined}>
       <thead>
         <tr>
           {head.map((h) => (
@@ -366,7 +394,9 @@ export const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) =
         {rows.map((row, i) => (
           <tr key={i}>
             {row.map((cell, j) => (
-              <td key={j}>{cell}</td>
+              <td key={j} data-label={head[j]}>
+                {cell}
+              </td>
             ))}
           </tr>
         ))}
@@ -400,12 +430,8 @@ export const Closing = ({
       <h2>{title}</h2>
       <p className="lead">{text}</p>
       <div className="btns">
-        <Link href="/download" className="btn light">
-          Start as a creator
-        </Link>
-        <a href={`${FAN_SITE}/creators`} className="btn line">
-          Find creators
-        </a>
+        <PlayButton />
+        <FanButton />
       </div>
     </div>
   </section>

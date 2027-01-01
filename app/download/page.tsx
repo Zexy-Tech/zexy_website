@@ -1,5 +1,17 @@
 import { Phone } from "@/components/Screens";
-import { Cards, Checklist, Closing, FaqSection, Head, Link, PageTop, Steps, Table } from "@/components/ui";
+import {
+  Cards,
+  Checklist,
+  Closing,
+  FanButton,
+  FaqSection,
+  Head,
+  Link,
+  PageTop,
+  PlayButton,
+  Steps,
+  Table,
+} from "@/components/ui";
 import { FAN_SITE, PLAY_URL, mailto, meta } from "@/lib/site";
 
 const TITLE = "Get Zexy on your phone";
@@ -16,12 +28,14 @@ export default function Download() {
   return (
     <>
       <PageTop title={TITLE} lead={LEAD} path="/download">
-        <a href={PLAY_URL || mailto("Tell me when the Zexy Creator app is out")} className="btn light">
-          {PLAY_URL ? "Get it on Google Play" : "Email me when it is out"}
-        </a>
-        <a href={FAN_SITE} className="btn line">
-          Open the fan website
-        </a>
+        {PLAY_URL ? (
+          <PlayButton />
+        ) : (
+          <a href={mailto("Tell me when the Zexy Creator app is out")} className="btn light">
+            Email me when it is out
+          </a>
+        )}
+        <FanButton />
       </PageTop>
       <section className="wrap band split">
         <div className="prose">
@@ -31,6 +45,7 @@ export default function Download() {
               Publish posts, run plans, go live, answer messages and see your insights. The app is in English, Hindi and
               Marathi, with light and dark themes.
             </p>
+            {PLAY_URL && <PlayButton />}
             {!PLAY_URL && (
               <p>
                 It is not in the store yet. If anyone offers you a Zexy app file to install, do not use it. The Google
@@ -44,6 +59,7 @@ export default function Download() {
               Open <a href={FAN_SITE}>fan.zexy.live</a> in your phone’s browser. You can add it to your home screen from
               Settings.
             </p>
+            <FanButton />
           </section>
           <section>
             <h2>What the creator app asks for</h2>
