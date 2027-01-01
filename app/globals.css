@@ -30,6 +30,12 @@ body {
     Roboto,
     sans-serif;
   overflow-x: clip;
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 h1,
 h2,
@@ -1148,7 +1154,50 @@ svg {
   border-top: 1px solid #22335f;
   font-size: 0.9rem;
 }
+/* Back to top: starts below the first screen, so it only shows once the page is scrolled */
+.to-top {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 9;
+  width: 72px;
+  overflow: clip;
+  pointer-events: none;
+}
+.to-top > div {
+  position: absolute;
+  inset: 120vh 0 0;
+}
+.to-top a {
+  position: sticky;
+  top: calc(100vh - 68px);
+  top: calc(100dvh - 68px);
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 20px 4px;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: var(--blue);
+  box-shadow: 0 4px 14px rgb(7 23 61 / 0.25);
+  pointer-events: auto;
+}
+.to-top a:hover {
+  background: var(--deep);
+}
+.to-top .icon {
+  display: block;
+  background: none;
+  color: #fff;
+}
+@media (max-width: 1340px) {
+  .foot .end {
+    padding-right: 50px;
+  }
+}
 @media print {
+  .to-top {
+    display: none;
+  }
   .tabpanels > * {
     display: block;
   }

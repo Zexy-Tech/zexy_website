@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Footer, Header } from "@/components/ui";
+import { Footer, Header, ToTop } from "@/components/ui";
 import { SITE, meta } from "@/lib/site";
 import "./globals.css";
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={outfit.variable}>
+    <html lang="en-IN" id="top" className={outfit.variable}>
       <body>
         <a href="#main" className="skip">
           Skip to content
@@ -35,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <ToTop />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
       </body>
     </html>

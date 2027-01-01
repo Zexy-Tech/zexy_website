@@ -135,6 +135,17 @@ export const Footer = () => (
   </footer>
 );
 
+/** Comes into view after a little scrolling. CSS only: the link sits below the first screen and sticks to the corner. */
+export const ToTop = () => (
+  <div className="to-top">
+    <div>
+      <a href="#top" aria-label="Back to top" title="Back to top">
+        <Icon name="up" />
+      </a>
+    </div>
+  </div>
+);
+
 /** Heading at the top of every page but home. `trail` lists the parent pages. */
 export function PageTop({
   title,
