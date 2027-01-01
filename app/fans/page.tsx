@@ -1,5 +1,6 @@
 import { Screen } from "@/components/Screens";
-import { Closing, Link, PageTop } from "@/components/ui";
+import { Cards, Closing, Facts, FaqSection, Head, Link, PageTop, Table } from "@/components/ui";
+import { FAQS } from "@/lib/content";
 import { FAN_SITE, meta } from "@/lib/site";
 
 const TITLE = "Get closer to the creators you love";
@@ -17,7 +18,35 @@ export default function Fans() {
         <a href={`${FAN_SITE}/creators`} className="btn light">
           Find creators
         </a>
+        <Link href="/safety" className="btn line">
+          How we keep you safe
+        </Link>
       </PageTop>
+      <section className="wrap after" aria-label="Key facts">
+        <Facts
+          facts={[
+            ["Free", "to join a creator today"],
+            ["Nothing", "to install"],
+            ["No", "account needed to browse"],
+            ["Private", "Creators never get your number or email"],
+          ]}
+        />
+      </section>
+      <section className="band tint">
+        <div className="wrap">
+          <Head title="What you get when you join" />
+          <Cards
+            cards={[
+              ["lock", "Subscriber posts", "Photos, videos and audio that are not shown to anyone else."],
+              ["live", "Smaller lives", "Streams where your comment has a real chance of being read."],
+              ["message", "Direct messages", "Write to the creator with text, photos, video or voice."],
+              ["bell", "Alerts you choose", "Lives, new posts, messages and memberships, each with its own switch."],
+              ["heart", "Saved items", "Keep the posts and products you want to find again."],
+              ["settings", "Comfortable reading", "Light or dark theme and three text sizes."],
+            ]}
+          />
+        </div>
+      </section>
       <section className="wrap band split">
         <div className="stack">
           <h2>Be there while it happens</h2>
@@ -72,6 +101,32 @@ export default function Fans() {
         </div>
       </section>
       <section className="wrap after">
+        <Head title="Who can see what">
+          A quick guide. The <Link href="/privacy-policy">privacy policy</Link> has every detail.
+        </Head>
+        <Table
+          head={["About you", "Creators you join", "Everyone else on Zexy"]}
+          rows={[
+            ["Username and photo", "Yes", "Not as a member list"],
+            ["Plan and membership dates", "Yes", "No"],
+            ["Activity, such as posts opened", "Yes", "No"],
+            ["Mobile number and email", "Never", "Never"],
+            ["Date of birth", "Never. Only age groups in totals", "Never"],
+          ]}
+        />
+      </section>
+      <section className="wrap after">
+        <Head title="Being a good member" />
+        <Cards
+          cards={[
+            ["smile", "Be specific", "“The second verse gave me chills” means more than a row of hearts."],
+            ["clock", "Give them time", "One person is reading all those messages. A reply may take days."],
+            ["block", "Do not reshare", "Subscriber posts are for your eyes. Copying them breaks our terms."],
+            ["flag", "Speak up", "Report posts, profiles or messages that break the rules. We do not say who reported."],
+          ]}
+        />
+      </section>
+      <section className="wrap after">
         <div className="head">
           <h2>Good to know</h2>
         </div>
@@ -94,6 +149,9 @@ export default function Fans() {
           </li>
         </ul>
       </section>
+      <div className="tint">
+        <FaqSection title="Questions from fans" faqs={[...FAQS[2].faqs, ...FAQS[3].faqs]} />
+      </div>
       <Closing title="Find someone worth joining" text="Browse creators on your phone, no account needed." />
     </>
   );

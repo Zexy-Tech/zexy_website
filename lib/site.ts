@@ -13,13 +13,17 @@ export const GRIEVANCE_OFFICER = "Viraj Kadam, Grievance Officer";
 
 export const mailto = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 
+/** Home has its own picture; app/og draws the rest. */
+export const ogImage = (path: string) => (path === "/" ? "/og.png" : `/og/${path.slice(1).replace("/", "-")}.png`);
+
 export function meta(path: string, title: string, description: string): Metadata {
-  const shared = { title, description, images: ["/og.png"] };
+  const images = [{ url: ogImage(path), width: 1200, height: 630, alt: title || "Zexy" }];
+  const shared = { title, description, images };
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { ...shared, url: path, siteName: "Zexy", type: "website", locale: "en_IN" },
+    openGraph: { ...shared, url: path, siteName: "Zexy", type: path.startsWith("/guides/") ? "article" : "website", locale: "en_IN" },
     twitter: { ...shared, card: "summary_large_image" },
   };
 }

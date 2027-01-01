@@ -1,4 +1,19 @@
-import { Closing, Link, OnThisPage, PageTop, anchor } from "@/components/ui";
+import { Screen } from "@/components/Screens";
+import {
+  Cards,
+  Checklist,
+  Closing,
+  FaqSection,
+  Head,
+  Link,
+  LinkList,
+  OnThisPage,
+  PageTop,
+  Steps,
+  Table,
+  anchor,
+} from "@/components/ui";
+import { FAQS, GUIDES } from "@/lib/content";
 import { FAN_SITE, meta } from "@/lib/site";
 
 const TITLE = "How Zexy works";
@@ -71,7 +86,26 @@ const STEPS: [string, React.ReactNode][] = [
 export default function HowItWorks() {
   return (
     <>
-      <PageTop title={TITLE} lead={LEAD} path="/how-it-works" />
+      <PageTop title={TITLE} lead={LEAD} path="/how-it-works">
+        <Link href="/download" className="btn light">
+          Start as a creator
+        </Link>
+        <a href="#if-you-are-a-fan" className="btn line">
+          I am a fan
+        </a>
+      </PageTop>
+      <section className="wrap after">
+        <Head title="Two parts, one community" />
+        <Table
+          head={["", "Creators", "Fans"]}
+          rows={[
+            ["Where", "The Zexy Creator app for Android", "fan.zexy.live in a phone browser"],
+            ["Sign in with", "Google", "Google, once you want to join"],
+            ["Main jobs", "Publish, go live, reply, plan", "Browse, join, watch, message"],
+            ["Cost today", "Free", "Free"],
+          ]}
+        />
+      </section>
       <div className="wrap band aside">
         <article className="prose">
           {STEPS.map(([title, body]) => (
@@ -82,6 +116,55 @@ export default function HowItWorks() {
           ))}
         </article>
         <OnThisPage headings={STEPS.map(([title]) => title)} />
+      </div>
+      <section className="band navy">
+        <div className="wrap">
+          <Head title="Your first week, planned">About half an hour a day is enough.</Head>
+          <Steps
+            steps={[
+              ["Day 1", "Sign in, choose a username and write two lines about what you make."],
+              ["Days 2 to 4", "Create your plan and publish five posts, some public and some for subscribers."],
+              ["Day 5", "Add your link to your bio and message five people who always reply."],
+              ["Day 7", "Go live for twenty minutes, answer questions and say when the next one is."],
+            ]}
+          />
+        </div>
+      </section>
+      <section className="wrap band split start">
+        <div>
+          <Head title="Have these ready">It makes setting up much quicker.</Head>
+          <Checklist
+            items={[
+              "A Google account with two-step verification",
+              "A clear photo of you or your work",
+              "Two lines about what you make",
+              "The names of up to three social accounts",
+              "One promise you can keep every week",
+              "Five things to post",
+            ]}
+          />
+        </div>
+        <Screen art="profile" />
+      </section>
+      <section className="band tint">
+        <div className="wrap">
+          <Head title="What Zexy checks along the way" />
+          <Cards
+            cards={[
+              ["calendar", "Age", "Everyone gives a date of birth. Anyone under 18 is refused."],
+              ["lock", "Membership", "Subscriber posts and lives open only for fans with an active subscription."],
+              ["key", "Devices", "A fan account works on one device at a time, a creator account on up to five."],
+              ["flag", "Reports", "Posts are not checked before they appear. A person reviews every report."],
+            ]}
+          />
+        </div>
+      </section>
+      <section className="wrap band">
+        <Head title="Go deeper" />
+        <LinkList links={GUIDES.map((g) => ({ path: `/guides/${g.slug}`, name: g.name, about: g.description }))} />
+      </section>
+      <div className="tint">
+        <FaqSection title="Questions about getting started" faqs={[...FAQS[0].faqs, FAQS[1].faqs[0], FAQS[2].faqs[0]]} />
       </div>
       <Closing />
     </>

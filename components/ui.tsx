@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { ADDRESS, COMPANY, FAN_SITE, LEGAL, SITE, mailto } from "@/lib/site";
 import { FEATURES, GUIDES, NICHES, type Block, type Faq } from "@/lib/content";
+import { NICHE_EXTRA } from "@/lib/extras";
+import { Icon, pageIcon, type IconName } from "./Icon";
 import Menu from "./Menu";
 
 /** A plain link: pages are static files, and the rules in layout.tsx open them ahead of the click. */
@@ -179,17 +181,214 @@ export const Faqs = ({ faqs }: { faqs: Faq[] }) => (
   </div>
 );
 
+/** Questions as a page section, with the structured data search engines read. One per page. */
+export const FaqSection = ({ title, faqs }: { title: string; faqs: Faq[] }) => (
+  <section className="wrap band">
+    <FaqData faqs={faqs} />
+    <Head title={title} />
+    <Faqs faqs={faqs} />
+    <p style={{ marginTop: 24 }}>
+      <Link href="/faq" className="more">
+        All questions and answers
+      </Link>
+    </p>
+  </section>
+);
+
+export const FaqData = ({ faqs }: { faqs: Faq[] }) => (
+  <JsonLd
+    data={{
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    }}
+  />
+);
+
+export const Head = ({ title, children }: { title: string; children?: ReactNode }) => (
+  <div className="head">
+    <h2>{title}</h2>
+    {children && <p className="lead">{children}</p>}
+  </div>
+);
+
 export const LinkList = ({ links }: { links: { path: string; name: string; about: string }[] }) => (
   <ul className="links">
     {links.map(({ path, name, about }) => (
       <li key={path}>
         <Link href={path}>
-          <strong>{name}</strong>
-          <span className="soft">{about}</span>
+          <Icon name={pageIcon(path)} />
+          <span>
+            <strong>{name}</strong>
+            <span className="soft">{about}</span>
+          </span>
         </Link>
       </li>
     ))}
   </ul>
+);
+
+export type Card = [icon: IconName, title: string, text: ReactNode];
+
+const CardBody = ({ card: [icon, title, text] }: { card: Card }) => (
+  <>
+    <Icon name={icon} />
+    <h3>{title}</h3>
+    <p>{text}</p>
+  </>
+);
+
+export const Cards = ({ cards }: { cards: Card[] }) => (
+  <ul className="cards">
+    {cards.map((card) => (
+      <li key={card[1]}>
+        <CardBody card={card} />
+      </li>
+    ))}
+  </ul>
+);
+
+/** Sideways list in plain CSS: swipe, scroll or use the arrow keys. Browsers that can, add buttons and dots. */
+export const Slider = ({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) => (
+  <div className="rail">
+    <ul className={wide ? "slider wide" : "slider"} aria-label={label} tabIndex={0}>
+      {children}
+    </ul>
+  </div>
+);
+
+export const CardSlider = ({ label, cards }: { label: string; cards: Card[] }) => (
+  <Slider label={label}>
+    {cards.map((card) => (
+      <li key={card[1]} className="card">
+        <CardBody card={card} />
+      </li>
+    ))}
+  </Slider>
+);
+
+export type Shot = { photo: string; alt: string };
+export const Photo = ({ photo, alt }: Shot) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img className="photo" src={`/photos/${photo}`} alt={alt} width={960} height={640} loading="lazy" decoding="async" />
+);
+
+/** Creator types with photos. */
+export const NicheSlider = () => (
+  <Slider label="Types of creator">
+    {NICHES.map((n) => (
+      <li key={n.slug}>
+        <Link href={`/creators/${n.slug}`} className="photo-card">
+          <Photo photo={NICHE_EXTRA[n.slug].photo} alt="" />
+          <span>
+            <strong>{n.name}</strong>
+            <span className="soft">{n.description}</span>
+          </span>
+        </Link>
+      </li>
+    ))}
+  </Slider>
+);
+
+export const Facts = ({ facts }: { facts: [value: string, label: string][] }) => (
+  <dl className="facts">
+    {facts.map(([value, label]) => (
+      <div key={label}>
+        <dt>{label}</dt>
+        <dd className="display">{value}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
+export const Steps = ({ steps }: { steps: [title: string, text: ReactNode][] }) => (
+  <ol className="cols steps">
+    {steps.map(([title, text]) => (
+      <li key={title}>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+);
+
+/** Tick boxes that work without scripts. Ticks last until the page is closed. */
+export const Checklist = ({ items }: { items: string[] }) => (
+  <ul className="checklist">
+    {items.map((item) => (
+      <li key={item}>
+        <label>
+          <input type="checkbox" />
+          <span>{item}</span>
+        </label>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Two or three tabs made from radio buttons, so they need no scripts. */
+export const Tabs = ({ name, tabs }: { name: string; tabs: [title: string, body: ReactNode][] }) => (
+  <div className="tabs">
+    <div role="radiogroup" aria-label={name} className="tablist">
+      {tabs.map(([title], i) => (
+        <label key={title}>
+          <input type="radio" name={anchor(name)} defaultChecked={i === 0} />
+          <span>{title}</span>
+        </label>
+      ))}
+    </div>
+    <div className="tabpanels">
+      {tabs.map(([title, body]) => (
+        <section key={title} aria-label={title}>
+          {body}
+        </section>
+      ))}
+    </div>
+  </div>
+);
+
+export const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
+  <div className="scroll" tabIndex={0} role="region" aria-label={head.filter(Boolean).join(", ")}>
+    <table>
+      <thead>
+        <tr>
+          {head.map((h) => (
+            <th key={h} scope="col">
+              {h}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr key={i}>
+            {row.map((cell, j) => (
+              <td key={j}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
+/** Tells search engines what a list page contains. */
+export const ListData = ({ name, links }: { name: string; links: { path: string; name: string }[] }) => (
+  <JsonLd
+    data={{
+      "@type": "ItemList",
+      name,
+      itemListElement: links.map((l, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: l.name,
+        url: SITE + l.path,
+      })),
+    }}
+  />
 );
 
 export const Closing = ({

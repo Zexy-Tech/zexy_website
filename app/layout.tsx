@@ -19,6 +19,9 @@ export const metadata: Metadata = {
     "Zexy is a membership platform for creators in India. Share subscriber-only posts, go live and message the fans who care most. Free to start.",
   ),
   metadataBase: new URL(SITE),
+  applicationName: "Zexy",
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  formatDetection: { telephone: false },
   title: { default: "Zexy: memberships for creators and their fans", template: "%s | Zexy" },
 };
 

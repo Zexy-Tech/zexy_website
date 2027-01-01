@@ -17,7 +17,7 @@ export const FEATURES: (Doc & { art: Art; faqs: Faq[] })[] = [
     name: "Memberships",
     title: "Membership plans for your fans",
     description:
-      "Create your own membership plans on Zexy. Choose the name, length and perks, and decide which posts each plan unlocks.",
+      "Create your own membership plans on Zexy. Choose the name, length and perks, and decide which posts are for members only.",
     intro: "Turn casual followers into members. You name the plan, set how long it lasts and choose what it opens up.",
     blocks: [
       {
@@ -32,7 +32,7 @@ export const FEATURES: (Doc & { art: Art; faqs: Faq[] })[] = [
         items: [
           "Public posts are open to anyone who visits your profile.",
           "Subscriber posts stay locked until a fan joins.",
-          "You can limit a post to the plans you pick, so some posts can be for one group only.",
+          "You choose the audience for every post, so you can mix open and members-only posts.",
         ],
       },
       {
@@ -63,14 +63,14 @@ export const FEATURES: (Doc & { art: Art; faqs: Faq[] })[] = [
     title: "Exclusive photo, video and audio posts",
     description:
       "Share photos, videos and audio with everyone or with subscribers only. Save drafts, set posts to expire and add a traceable watermark.",
-    intro: "Post the things that never fit a public feed: full takes, long cuts, rough drafts and voice notes.",
+    intro: "Post the things that never fit a public feed: raw takes, rough drafts, outtakes and voice notes.",
     blocks: [
       {
         h: "One post, the formats you already make",
         items: [
-          "Photos and audio files up to 50 MB each.",
-          "Videos up to 500 MB.",
-          "Several files in one post, in the order you choose.",
+          "One or two photos, up to 50 MB each.",
+          "One video of up to three minutes and 500 MB.",
+          "One audio file of up to five minutes and 50 MB.",
           "Titles, descriptions and tags to tell fans what they are looking at.",
         ],
       },
@@ -337,14 +337,14 @@ export const NICHES: Doc[] = [
     name: "Musicians",
     title: "Zexy for musicians and singers",
     description:
-      "Share demos, full takes and rehearsals with the fans who care most, and play subscriber-only live sets on Zexy.",
+      "Share demos, raw takes and rehearsals with the fans who care most, and play subscriber-only live sets on Zexy.",
     intro: "A thirty-second clip gets you heard. The people who want the whole song need somewhere to go.",
     blocks: [
       {
         h: "What to share",
         items: [
           "Demos and voice notes as audio posts, before the final mix.",
-          "Full rehearsal takes that are too long for a reel.",
+          "Rehearsal takes of up to three minutes, mistakes included.",
           "Lyrics, chord sheets and the story behind a track.",
           "An unplugged live set for subscribers, with requests from the comments.",
         ],
@@ -373,7 +373,7 @@ export const NICHES: Doc[] = [
       {
         h: "What to share",
         items: [
-          "A weekly plan as one post, with a video for each movement.",
+          "A weekly plan as a photo post, and a short video for each movement.",
           "Subscriber-only live sessions at a fixed time.",
           "Form checks in messages, using video fans send you.",
           "Audio cues for runs and warm-ups.",
@@ -403,7 +403,7 @@ export const NICHES: Doc[] = [
       {
         h: "What to share",
         items: [
-          "Full lessons as videos, with notes as photos in the same post.",
+          "Short video lessons of up to three minutes, with your notes as a separate photo post.",
           "Live doubt-clearing sessions before a test.",
           "Short audio recaps students can replay on the way to class.",
           "Answers to individual questions in messages.",
@@ -412,7 +412,7 @@ export const NICHES: Doc[] = [
       {
         h: "Organise it by batch",
         p: [
-          "Create one plan for each batch or subject and limit posts to that plan, so students only see what is meant for them.",
+          "Name your plan after the batch and set its length to match the course. Free accounts include one plan at the moment, so start each new batch when the last one ends.",
         ],
       },
       {
@@ -435,7 +435,7 @@ export const NICHES: Doc[] = [
         h: "What to share",
         items: [
           "Rough bits for subscribers, posted to expire after a day.",
-          "The long version of a set you cut down for reels.",
+          "The part of a set you cut from the public clip.",
           "Live writing sessions where comments decide the tag line.",
           "Audio of the show that went wrong, and why.",
         ],
@@ -651,9 +651,9 @@ export const GUIDES: (Doc & { minutes: number })[] = [
       {
         h: "Made from what you already have",
         items: [
-          "The uncut version of a public video.",
+          "The part you cut from a public video.",
           "Bloopers.",
-          "Your camera roll from one shoot.",
+          "Two outtakes from one shoot.",
           "An old piece with today's commentary.",
           "The first draft next to the final.",
         ],
@@ -661,7 +661,7 @@ export const GUIDES: (Doc & { minutes: number })[] = [
       {
         h: "Worth an afternoon",
         items: [
-          "A full tutorial.",
+          "A tutorial, split into short parts.",
           "A tour of your setup and what it cost.",
           "Answers to ten subscriber questions.",
           "An early release, a few days ahead of everyone else.",
@@ -710,7 +710,7 @@ export const GUIDES: (Doc & { minutes: number })[] = [
         items: [
           "Turn on the content watermark in the Zexy Creator app, under Settings.",
           "Set an expiry on anything time-limited.",
-          "Limit sensitive work-in-progress to a smaller plan.",
+          "Keep work-in-progress for subscribers, not public posts.",
         ],
       },
       {

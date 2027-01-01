@@ -1,4 +1,5 @@
-import { Closing, LinkList, PageTop } from "@/components/ui";
+import { Cards, Checklist, Closing, FaqSection, Head, Link, LinkList, PageTop, Table } from "@/components/ui";
+import { LEGAL_EXTRA } from "@/lib/extras";
 import { LEGAL, mailto, meta } from "@/lib/site";
 
 const TITLE = "Safety on Zexy";
@@ -14,7 +15,14 @@ const RULES = ["/community-guidelines", "/child-safety", "/grievance-redressal",
 export default function Safety() {
   return (
     <>
-      <PageTop title={TITLE} lead={LEAD} path="/safety" />
+      <PageTop title={TITLE} lead={LEAD} path="/safety">
+        <a href="#get-help" className="btn light">
+          Get help now
+        </a>
+        <Link href="/community-guidelines" className="btn line">
+          Read the rules
+        </Link>
+      </PageTop>
       <section className="wrap band">
         <div className="head">
           <h2>What is built in</h2>
@@ -73,7 +81,7 @@ export default function Safety() {
           </ul>
         </div>
       </section>
-      <section className="wrap band split start">
+      <section id="get-help" className="wrap band split start">
         <div className="prose">
           <h2>If something is wrong</h2>
           <ol>
@@ -98,11 +106,61 @@ export default function Safety() {
         </div>
       </section>
       <section className="wrap after">
-        <div className="head">
-          <h2>The rules in full</h2>
+        <Head title="What happens after you report">A person reviews every report.</Head>
+        <Table
+          head={["Step", "What we do"]}
+          rows={[
+            ["Received", "We confirm complaints within 24 hours."],
+            ["Urgent cases", "We act on intimate images and impersonation within 2 hours. Child safety comes before everything else."],
+            ["Other cases", "We resolve them within 7 days."],
+            ["Outcome", "We may remove the content, end a live, or suspend or close an account."],
+            ["If you disagree", <>Use the appeal steps in <Link key="g" href="/grievance-redressal">grievance redressal</Link>.</>],
+          ]}
+        />
+      </section>
+      <section className="band tint">
+        <div className="wrap split start">
+          <div>
+            <Head title="A five-minute safety check">Worth doing once a month, for creators and fans.</Head>
+            <p>
+              Creators can go further with the guide to{" "}
+              <Link href="/guides/protect-your-content">protecting your content</Link>.
+            </p>
+          </div>
+          <Checklist
+            items={[
+              "Two-step verification is on for my Google account",
+              "I recognise every device in my active sessions",
+              "My profile does not show my address or phone number",
+              "I know where the block and report options are",
+              "I have not shared codes or bank details with anyone",
+            ]}
+          />
         </div>
+      </section>
+      <section className="wrap band">
+        <Head title="Warning signs" />
+        <Cards
+          cards={[
+            ["rupee", "Requests for money", "For access, fees, gifts or emergencies. Zexy takes no payments today."],
+            ["clock", "Pressure to hurry", "Scammers want you to act before you think."],
+            ["user", "A profile that copies someone", "Check the username and the linked accounts, then report it."],
+            ["lock", "Threats to share images", "Do not pay. Keep the evidence, report it, and contact cybercrime.gov.in."],
+          ]}
+        />
+      </section>
+      <section className="wrap after">
+        <Head title="The rules in full" />
         <LinkList links={LEGAL.filter((l) => RULES.includes(l.path))} />
       </section>
+      <div className="tint">
+        <FaqSection
+          title="Questions about safety"
+          faqs={["/community-guidelines", "/security", "/grievance-redressal"].flatMap((path) =>
+            LEGAL_EXTRA[path].faqs.slice(0, 2),
+          )}
+        />
+      </div>
       <Closing />
     </>
   );

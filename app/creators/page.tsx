@@ -1,6 +1,19 @@
 import { Screen } from "@/components/Screens";
-import { Closing, Link, LinkList, PageTop, Status } from "@/components/ui";
-import { FEATURES, NICHES } from "@/lib/content";
+import {
+  Cards,
+  Closing,
+  Facts,
+  FaqSection,
+  Head,
+  Link,
+  LinkList,
+  ListData,
+  NicheSlider,
+  PageTop,
+  Status,
+  Table,
+} from "@/components/ui";
+import { FAQS, FEATURES, NICHES } from "@/lib/content";
 import { meta } from "@/lib/site";
 
 const TITLE = "A membership platform for creators";
@@ -22,6 +35,17 @@ export default function Creators() {
           How it works
         </Link>
       </PageTop>
+      <ListData name={TITLE} links={NICHES.map((n) => ({ path: `/creators/${n.slug}`, name: n.name }))} />
+      <section className="wrap after" aria-label="Key facts">
+        <Facts
+          facts={[
+            ["Free", "to start, with no card"],
+            ["None", "follower minimum"],
+            ["Yours", "You own what you post"],
+            ["3", "languages in the app"],
+          ]}
+        />
+      </section>
       <section className="wrap band split">
         <div className="stack">
           <h2>Keep Instagram and YouTube. Add a room behind them.</h2>
@@ -46,7 +70,7 @@ export default function Creators() {
             </li>
             <li>
               <h3>Wednesday</h3>
-              <p>Share the uncut version of a clip that did well in public.</p>
+              <p>Share the part you cut from a clip that did well in public.</p>
             </li>
             <li>
               <h3>Friday</h3>
@@ -60,9 +84,7 @@ export default function Creators() {
         </div>
       </section>
       <section className="wrap band">
-        <div className="head">
-          <h2>Your tools</h2>
-        </div>
+        <Head title="Your tools">Everything runs from the Zexy Creator app on your phone.</Head>
         <LinkList links={FEATURES.map((f) => ({ path: `/features/${f.slug}`, name: f.name, about: f.intro }))} />
       </section>
       <section className="wrap">
@@ -73,11 +95,39 @@ export default function Creators() {
         <Status />
       </section>
       <section className="wrap band">
-        <div className="head">
-          <h2>Advice for your kind of work</h2>
-        </div>
-        <LinkList links={NICHES.map((n) => ({ path: `/creators/${n.slug}`, name: n.name, about: n.description }))} />
+        <Head title="Advice for your kind of work">Post ideas, sample plans, a weekly routine and answers.</Head>
+        <NicheSlider />
       </section>
+      <section className="band tint">
+        <div className="wrap">
+          <Head title="Is a membership right for you?">Be honest with yourself. It is fine to wait.</Head>
+          <Table
+            head={["A good sign", "A reason to wait"]}
+            rows={[
+              ["The same people reply to most of your posts", "Nobody has asked for more yet"],
+              ["You have drafts and outtakes you never share", "You struggle to post once a week as it is"],
+              ["You enjoy answering questions", "You want fans without the conversations"],
+              ["You can name ten people who would join", "You need income from Zexy this month"],
+            ]}
+          />
+        </div>
+      </section>
+      <section className="wrap band">
+        <Head title="You stay in charge" />
+        <Cards
+          cards={[
+            ["check", "Own your work", "You keep all rights and can post the same work anywhere else."],
+            ["block", "Choose your company", "Block a fan and they can no longer message you."],
+            ["drop", "Trace a leak", "Turn on the watermark to show each viewer’s name over your posts."],
+            ["clock", "Work at your pace", "Save drafts, take breaks and reply when it suits you."],
+            ["refresh", "Change your mind", "Switch back to a fan account, deactivate or delete whenever you want."],
+            ["file", "Read fair terms", <>The <Link href="/creator-terms">creator terms</Link> are short and start with a summary.</>],
+          ]}
+        />
+      </section>
+      <div className="tint">
+        <FaqSection title="Questions from creators" faqs={FAQS[1].faqs} />
+      </div>
       <Closing />
     </>
   );
