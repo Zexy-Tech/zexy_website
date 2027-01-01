@@ -53,7 +53,7 @@ export default function Download() {
             </p>
           </section>
           <section>
-            <h2>While you wait</h2>
+            <h2>{PLAY_URL ? "Before your first post" : "While you wait"}</h2>
             <p>
               Read <Link href="/guides/start-a-membership">how to start a membership</Link> and{" "}
               <Link href="/guides/what-to-post-for-subscribers">20 ideas for subscriber posts</Link>, and have your

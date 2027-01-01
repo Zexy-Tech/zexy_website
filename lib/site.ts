@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const SITE = "https://zexy.live";
 export const FAN_SITE = "https://fan.zexy.live";
-/** Set this to the Google Play link once the Zexy Creator app is live; every download button follows it. */
-export const PLAY_URL = "";
+/** The Zexy Creator app on Google Play. Empty it if the app is ever taken down; the download page follows it. */
+export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.adysunventures.zexy.creator";
 
 export const COMPANY = "Adysun Ventures Pvt. Ltd.";
 export const ADDRESS = "Workplex, S no 47, Near Bhapkar Petrol Pump, Pune, Maharashtra - 411009";
