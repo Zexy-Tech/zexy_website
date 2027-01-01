@@ -71,7 +71,7 @@ export default function Fans() {
           </p>
         </div>
       </section>
-      <section className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 104px)" }}>
+      <section className="wrap after">
         <div className="head">
           <h2>Good to know</h2>
         </div>

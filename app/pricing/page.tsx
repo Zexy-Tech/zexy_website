@@ -35,7 +35,7 @@ export default function Pricing() {
       <section className="wrap band">
         <Status />
       </section>
-      <section className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 104px)" }}>
+      <section className="wrap after">
         <div className="head">
           <h2>Questions about price</h2>
         </div>

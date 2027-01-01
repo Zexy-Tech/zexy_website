@@ -8,7 +8,7 @@ export type Doc = {
   intro: string;
   blocks: Block[];
 };
-export type Art = "plans" | "posts" | "live" | "messages" | "products" | "insights";
+export type Art = "plans" | "posts" | "live" | "messages" | "products" | "insights" | "profile";
 
 export const FEATURES: (Doc & { art: Art; faqs: Faq[] })[] = [
   {
@@ -244,6 +244,88 @@ export const FEATURES: (Doc & { art: Art; faqs: Faq[] })[] = [
       {
         q: "Does Zexy show data from my other accounts?",
         a: "Zexy can show public follower counts for social accounts you link. Insights cover your Zexy subscribers only.",
+      },
+    ],
+  },
+  {
+    slug: "creator-profile",
+    art: "profile",
+    name: "Creator profile",
+    title: "A creator profile with one link to share",
+    description:
+      "Get a zexy.live/@username link for your bio, with your introduction, category, social accounts, plans, posts and products on one page.",
+    intro: "One short link that shows who you are, what you make and how to join.",
+    blocks: [
+      {
+        h: "Your own address",
+        p: [
+          "Your username becomes your link: zexy.live/@yourname. It opens your profile in any phone browser, and visitors can look around before they sign in.",
+        ],
+      },
+      {
+        h: "What fans see",
+        items: [
+          "Your photo, name, introduction and category.",
+          "The plans they can join.",
+          "Your public posts, and which ones are for subscribers.",
+          "Your products and links to your social accounts.",
+        ],
+      },
+      {
+        h: "Show the following you already have",
+        p: [
+          "Link your social accounts and Zexy can show their public follower counts, so new visitors know they have found the right person.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Do fans need an account to see my profile?", a: "No. They sign in when they want to join, comment or message." },
+      {
+        q: "Can I hide my profile?",
+        a: "Yes. Switching to a fan account or deactivating your account hides it from fans.",
+      },
+    ],
+  },
+  {
+    slug: "content-protection",
+    art: "posts",
+    name: "Content protection",
+    title: "Content protection for subscriber posts",
+    description:
+      "How Zexy protects subscriber posts: membership checks, temporary file links, viewer watermarks, expiry dates, blocking and reports.",
+    intro: "Nothing on a screen is impossible to copy. Zexy makes copying harder, and easier to trace.",
+    blocks: [
+      {
+        h: "Only members get in",
+        items: [
+          "Zexy checks the viewer's membership before it opens a subscriber post or live.",
+          "Files in subscriber posts open through temporary links, so a copied link stops working.",
+          "A fan account can be signed in on one device at a time.",
+        ],
+      },
+      {
+        h: "Leaks can be traced",
+        p: ["With the watermark on, each viewer sees their own Zexy name and the date across your content."],
+      },
+      {
+        h: "You can pull things back",
+        items: [
+          "Set a post to expire, and its files are deleted about a day after that.",
+          "Delete a post at any time.",
+          "Block a fan, or report them for our team to review.",
+        ],
+      },
+      {
+        h: "What it cannot do",
+        p: [
+          "It cannot stop someone photographing their screen with another phone. Do not post anything that would harm you if it got out.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What if my post appears somewhere else?",
+        a: "Report it on that site and keep screenshots. If it is on Zexy, use Report in the post's menu. Our guide to protecting your content has the steps.",
       },
     ],
   },
@@ -722,7 +804,7 @@ export const FAQS: { group: string; faqs: Faq[] }[] = [
       },
       {
         q: "How do I delete my account?",
-        a: "Creators: open Settings and choose Delete Account. Fans: open Profile and choose Delete account. Your account is hidden straight away and your data is permanently deleted after 30 days, except records the law requires us to keep.",
+        a: "Creators: open Settings and choose Delete Account. Fans: open Profile and choose Delete account. Your account is hidden straight away and your data is permanently deleted after 30 days. The law requires us to keep a few records longer, such as registration details for 180 days.",
       },
       { q: "Does Zexy sell my data?", a: "No. Our privacy policy lists what we collect and who can see it." },
     ],

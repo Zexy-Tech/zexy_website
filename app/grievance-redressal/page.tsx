@@ -1,6 +1,6 @@
 import { LegalPage, List, Mail, legalMeta } from "@/components/LegalPage";
 import { Link } from "@/components/ui";
-import { ADDRESS, COMPANY, GRIEVANCE_OFFICER } from "@/lib/site";
+import { ADDRESS, COMPANY, GRIEVANCE_OFFICER, mailto } from "@/lib/site";
 
 export const metadata = legalMeta("/grievance-redressal");
 
@@ -69,6 +69,11 @@ export default function GrievanceRedressal() {
               </tbody>
             </table>
             <p>
+              For intimate images or impersonation, use the report option in Zexy if you can, because it alerts our team
+              at once. Otherwise <a href={mailto("Urgent: complaint")}>email us with “Urgent” in the subject</a>. Urgent
+              messages are handled first.
+            </p>
+            <p>
               If the law sets a shorter limit for your complaint, we follow that. We will tell you what we decided and
               why.
             </p>
@@ -102,7 +107,8 @@ export default function GrievanceRedressal() {
           "Government and court orders",
           <p key="p">
             Authorised agencies can send orders to the email address above. Please include the legal basis, the exact
-            content or account and an official contact.
+            content or account and an official contact. We act within the time the order or the law sets, and give out only
+            the data the request legally covers.
           </p>,
         ],
       ]}

@@ -40,7 +40,7 @@ export default async function Guide(props: Props) {
         </article>
         <OnThisPage headings={g.blocks.map((b) => b.h)} />
       </div>
-      <section className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 104px)" }}>
+      <section className="wrap after">
         <div className="head">
           <h2>More guides</h2>
         </div>

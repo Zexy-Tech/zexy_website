@@ -11,7 +11,7 @@ export const metadata = meta(
 
 const TOPICS = [
   ["Help with my account", "Include the email address you use to sign in and what you expected to happen."],
-  ["Urgent safety report", "For private images, threats or anything involving a child. Include a link or username."],
+  ["Urgent: safety report", "For private images, threats or anything involving a child. Include a link or username."],
   ["Copyright complaint", "Include a link to the copy and proof that the work is yours."],
   ["Privacy request", "To see, correct or erase your data. Write from your account's email address."],
   ["Press and partnerships", "Tell us who you are and when you need a reply."],

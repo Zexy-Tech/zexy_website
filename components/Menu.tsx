@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Link from "next/link";
 
 const LINKS = [
   ["/features", "Features"],
@@ -11,22 +10,16 @@ const LINKS = [
   ["/guides", "Guides"],
 ];
 
+/** Rendered at build time; "use client" is only here to read the current path. */
 export default function Menu() {
   const path = usePathname();
-  // The key closes the phone menu after every navigation
   return (
-    <details className="menu" key={path}>
-      <summary>Menu</summary>
-      <nav aria-label="Main">
-        {LINKS.map(([href, name]) => (
-          <Link key={href} href={href} prefetch={false} aria-current={path.startsWith(href) ? "page" : undefined}>
-            {name}
-          </Link>
-        ))}
-        <Link href="/download" prefetch={false} className="btn">
-          Get the app
-        </Link>
-      </nav>
-    </details>
+    <nav aria-label="Main" className="menu">
+      {LINKS.map(([href, name]) => (
+        <a key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
+          {name}
+        </a>
+      ))}
+    </nav>
   );
 }

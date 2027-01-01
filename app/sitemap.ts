@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { FEATURES, GUIDES, NICHES } from "@/lib/content";
 import { LEGAL, SITE } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...[

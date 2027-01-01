@@ -70,6 +70,7 @@ const Sing = () => (
 const BARS = [22, 30, 26, 41, 48, 60, 100, 74];
 
 const PANELS: Record<Art, React.ReactNode> = {
+  profile: <Phone />,
   plans: (
     <div className="panel rows">
       <div>

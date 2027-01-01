@@ -26,7 +26,7 @@ export default async function Feature(props: Props) {
           Start as a creator
         </Link>
       </PageTop>
-      <div className="wrap band split" style={{ alignItems: "start" }}>
+      <div className="wrap band split start">
         <article className="prose">
           <Blocks blocks={f.blocks} />
         </article>

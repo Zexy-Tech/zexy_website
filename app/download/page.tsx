@@ -62,9 +62,7 @@ export default function Download() {
           </section>
         </div>
         <div className="scene">
-          <div style={{ display: "grid", placeItems: "center" }}>
-            <Phone />
-          </div>
+          <Phone />
           <p className="sample">Illustration with sample content</p>
         </div>
       </section>

@@ -20,8 +20,8 @@ export default function CreatorTerms() {
           "2. Your work stays yours",
           <p key="p">
             You keep all rights to your content. You are free to post the same work anywhere else. You can delete a post
-            at any time, and the permission you gave us to show it ends when it is removed. Copies may stay in backups
-            for a short time.
+            at any time. Its files are then deleted, and the permission you gave us to show it ends. Copies may stay in
+            backups for about 30 days.
           </p>,
         ],
         [
@@ -46,14 +46,15 @@ export default function CreatorTerms() {
         [
           "5. Your members' data",
           <p key="p">
-            You can see some details of the fans who join or message you. Use them only to run your membership. Do not
+            You can see some details of the fans who join or message you, such as username, photo, membership and
+            activity. We do not give you their mobile number or email address. Use them only to run your membership. Do not
             publish them, pass them on, sell them or add people to other lists without asking.
           </p>,
         ],
         [
           "6. Live streams",
           <p key="p">
-            The same rules apply live as in posts. You are responsible for what you show and for managing your comments.
+            The same rules apply live as in posts. Zexy does not record your stream, so keep your own copy if you want one. You are responsible for what you show and for managing your comments.
             We may end a stream that breaks the rules.
           </p>,
         ],
@@ -82,7 +83,8 @@ export default function CreatorTerms() {
         [
           "10. Stopping",
           <p key="p">
-            You can switch back to a fan account, deactivate your account or{" "}
+            You can switch back to a fan account, deactivate your account, which hides your
+            profile until you write to us, or{" "}
             <Link href="/delete-account">delete it</Link>. We may restrict a creator account that breaks these terms,
             and you can ask us to look again.
           </p>,

@@ -1,5 +1,5 @@
-import { Closing, Link, LinkList, PageTop } from "@/components/ui";
-import { LEGAL, meta } from "@/lib/site";
+import { Closing, LinkList, PageTop } from "@/components/ui";
+import { LEGAL, mailto, meta } from "@/lib/site";
 
 const TITLE = "Safety on Zexy";
 const LEAD = "How we protect creators and fans, what you can do yourself and where to get help.";
@@ -73,7 +73,7 @@ export default function Safety() {
           </ul>
         </div>
       </section>
-      <section className="wrap band split" style={{ alignItems: "start" }}>
+      <section className="wrap band split start">
         <div className="prose">
           <h2>If something is wrong</h2>
           <ol>
@@ -81,7 +81,7 @@ export default function Safety() {
             <li>Report the post or account in Zexy and choose the closest reason.</li>
             <li>
               For private images shared without consent, or anything involving a child, also{" "}
-              <Link href="/contact">write to us</Link> with “Urgent” in the subject.
+              <a href={mailto("Urgent: safety report")}>email us with “Urgent” in the subject</a>.
             </li>
           </ol>
         </div>
@@ -97,7 +97,7 @@ export default function Safety() {
           </ul>
         </div>
       </section>
-      <section className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 104px)" }}>
+      <section className="wrap after">
         <div className="head">
           <h2>The rules in full</h2>
         </div>

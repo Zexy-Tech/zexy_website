@@ -1,20 +1,10 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
-import NextLink from "next/link";
 import { ADDRESS, COMPANY, FAN_SITE, LEGAL, SITE, mailto } from "@/lib/site";
 import { FEATURES, GUIDES, NICHES, type Block, type Faq } from "@/lib/content";
-import logo from "@/public/zexy_logo_nobg.png";
 import Menu from "./Menu";
 
-/** Pages are static and quick to open, so links don't download other pages in advance. */
-export const Link = (props: { href: string; className?: string; children: ReactNode }) => (
-  <NextLink prefetch={false} {...props} />
-);
-
-/** The Zexy mark. Decorative: the brand name or a heading always sits next to it. */
-export const Logo = ({ className }: { className?: string }) => (
-  <Image src={logo} alt="" className={className} sizes={className ? "(max-width: 860px) 420px, 900px" : "32px"} />
-);
+/** A plain link: pages are static files, and the rules in layout.tsx open them ahead of the click. */
+export const Link = (props: { href: string; className?: string; children: ReactNode }) => <a {...props} />;
 
 export const JsonLd = ({ data }: { data: object }) => (
   <script
@@ -27,7 +17,8 @@ export const JsonLd = ({ data }: { data: object }) => (
 
 const Brand = () => (
   <Link href="/" className="brand">
-    <Logo />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/logo.webp" alt="" width={32} height={32} />
     zexy
   </Link>
 );
@@ -37,6 +28,9 @@ export const Header = () => (
     <div className="wrap">
       <Brand />
       <Menu />
+      <Link href="/download" className="btn">
+        Get the app
+      </Link>
     </div>
   </header>
 );
@@ -92,7 +86,7 @@ export const Footer = () => (
   </footer>
 );
 
-/** Navy band at the top of every page but home. `trail` lists the parent pages. */
+/** Heading at the top of every page but home. `trail` lists the parent pages. */
 export function PageTop({
   title,
   lead,
@@ -109,7 +103,6 @@ export function PageTop({
   const crumbs: [string, string][] = [["/", "Home"], ...trail, [path, title]];
   return (
     <div className="page-top">
-      <Logo className="mark" />
       <div className="wrap">
         <nav aria-label="Breadcrumb">
           <ol className="crumbs">
@@ -204,7 +197,6 @@ export const Closing = ({
   text = "Start with the Zexy Creator app, or find someone worth joining.",
 }) => (
   <section className="closing band">
-    <Logo className="mark" />
     <div className="wrap">
       <h2>{title}</h2>
       <p className="lead">{text}</p>

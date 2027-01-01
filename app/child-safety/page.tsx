@@ -1,6 +1,6 @@
 import { LegalPage, List, Mail, legalMeta } from "@/components/LegalPage";
 import { Link } from "@/components/ui";
-import { COMPANY } from "@/lib/site";
+import { COMPANY, mailto } from "@/lib/site";
 
 export const metadata = legalMeta("/child-safety");
 
@@ -45,7 +45,8 @@ export default function ChildSafety() {
           <>
             <p>
               In the app or on the fan website, use the report option on the post or profile, or in messages, and choose
-              the child safety reason. You can also write to <Mail /> with “Urgent: child safety” in the subject. You do
+              the child safety reason. You can also{" "}
+              <a href={mailto("Urgent: child safety")}>email us with “Urgent” in the subject</a>. You do
               not need an account to write to us.
             </p>
             <p>Please do not download, copy or forward the material, even as proof. Send us the username or link.</p>
@@ -62,7 +63,7 @@ export default function ChildSafety() {
             items={[
               "We put child safety reports ahead of all others.",
               "We remove the content and close the accounts involved.",
-              "We keep the evidence the law requires and report confirmed material to the authorities, including the National Cyber Crime Reporting Portal in India and, where it applies, the National Center for Missing & Exploited Children (NCMEC).",
+              "We keep a record of the report and our decision, and report confirmed material to the authorities, including the National Cyber Crime Reporting Portal in India and, where it applies, the National Center for Missing & Exploited Children (NCMEC).",
               "We cooperate with lawful requests from the police.",
             ]}
           />,

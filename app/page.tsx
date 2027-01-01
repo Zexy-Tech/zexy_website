@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Phone, Screen } from "@/components/Screens";
-import { Closing, Logo, Faqs, JsonLd, Link, LinkList, Status } from "@/components/ui";
+import { Closing, Faqs, JsonLd, Link, LinkList, Status } from "@/components/ui";
 import { FAQS, FEATURES, GUIDES, NICHES } from "@/lib/content";
 import { ADDRESS, COMPANY, EMAIL, FAN_SITE, SITE, meta } from "@/lib/site";
 
@@ -35,7 +35,8 @@ export default function Home() {
       />
 
       <section className="hero">
-        <Logo className="mark" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/mark.webp" alt="" className="mark" width={800} height={800} fetchPriority="high" />
         <div className="wrap">
           <div>
             <h1>Give your biggest fans a place of their own</h1>
@@ -57,44 +58,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <h2>Everything a small, loyal community needs</h2>
-            <p className="lead soft">Post, stream, talk and learn who your fans are, from one app on your phone.</p>
-          </div>
-          {FEATURES.slice(0, 4).map((f, i) => (
-            <section key={f.slug} className={i % 2 ? "split flip" : "split"}>
-              <Screen art={f.art} />
-              <div className="stack">
-                <h2>{f.name}</h2>
-                <p className="lead soft">{f.intro}</p>
-                <Link href={`/features/${f.slug}`} className="more">{`More about ${f.name.toLowerCase()}`}</Link>
-              </div>
-            </section>
-          ))}
+      <section className="wrap band">
+        <div className="head">
+          <h2>Everything a small, loyal community needs</h2>
         </div>
+        <LinkList links={FEATURES.map((f) => ({ path: `/features/${f.slug}`, name: f.name, about: f.intro }))} />
       </section>
 
       <section className="band navy">
-        <div className="wrap split">
-          <div className="stack">
-            <h2>See who shows up, and when</h2>
-            <p className="lead">
-              Audience insights show how your subscribers grow, where they live and the hours they are most active. Your
-              product showcase shows what they like enough to save.
-            </p>
-            <p>
-              <Link href="/features/audience-insights" className="more">
-                Audience insights
-              </Link>
-              {" and "}
-              <Link href="/features/products" className="more">
-                product showcase
-              </Link>
-            </p>
+        <div className="wrap">
+          <div className="head">
+            <h2>Go live, then keep talking</h2>
+            <p className="lead">Open a stream to everyone or only to subscribers, and carry on in messages.</p>
           </div>
-          <Screen art="insights" />
+          <div className="pair">
+            <Screen art="live" />
+            <Screen art="messages" />
+          </div>
         </div>
       </section>
 
@@ -145,39 +125,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head">
-            <h2>You stay in control</h2>
-            <p className="lead soft">Your work and your time are yours. Zexy gives you the switches.</p>
-          </div>
-          <ul className="cols">
-            <li>
-              <h3>Choose who sees each post</h3>
-              <p className="soft">Everyone, all subscribers or only the plans you pick.</p>
-            </li>
-            <li>
-              <h3>Trace leaks</h3>
-              <p className="soft">A watermark puts the viewing fan’s name over your content.</p>
-            </li>
-            <li>
-              <h3>Block and report</h3>
-              <p className="soft">Stop a fan from messaging you, and ask our team to review them.</p>
-            </li>
-            <li>
-              <h3>Leave when you like</h3>
-              <p className="soft">Delete your account from settings. Your data is erased after 30 days.</p>
-            </li>
-          </ul>
-          <p style={{ marginTop: 36 }}>
-            <Link href="/safety" className="more">
-              Read about safety on Zexy
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="wrap">
+      <section className="wrap band">
         <div className="head">
           <h2>What Zexy does today</h2>
           <p className="lead soft">We would rather tell you now than surprise you later.</p>
@@ -185,7 +133,7 @@ export default function Home() {
         <Status />
       </section>
 
-      <section className="band">
+      <section className="after">
         <div className="wrap">
           <div className="head">
             <h2>Guides for creators</h2>
@@ -194,7 +142,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 104px)" }}>
+      <section className="wrap after">
         <div className="head">
           <h2>Common questions</h2>
         </div>

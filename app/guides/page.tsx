@@ -19,7 +19,7 @@ export default function Guides() {
           }))}
         />
       </div>
-      <section className="wrap" style={{ paddingBottom: "clamp(56px, 8vw, 104px)" }}>
+      <section className="wrap after">
         <div className="head">
           <h2>By type of creator</h2>
         </div>

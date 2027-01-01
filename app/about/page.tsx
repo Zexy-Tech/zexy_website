@@ -13,7 +13,7 @@ export default function About() {
   return (
     <>
       <PageTop title={TITLE} lead={LEAD} path="/about" />
-      <div className="wrap band split" style={{ alignItems: "start" }}>
+      <div className="wrap band split start">
         <article className="prose">
           <section>
             <h2>Why it exists</h2>

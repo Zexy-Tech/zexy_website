@@ -12,145 +12,97 @@ export default function TermsOfService() {
         [
           "1. The agreement",
           <>
-            <p>
-              These terms are between you and {COMPANY} (“Zexy”, “we”). They cover zexy.live, the Zexy fan website and
-              the Zexy Creator app. By creating an account or using Zexy you agree to them, to our{" "}
-              <Link href="/privacy-policy">Privacy Policy</Link> and to our{" "}
-              <Link href="/community-guidelines">Community Guidelines</Link>. If you publish on Zexy, the{" "}
-              <Link href="/creator-terms">Creator Terms</Link> apply too.
-            </p>
+<p>These terms are between you and {COMPANY} (“Zexy”, “we”). They cover zexy.live, the Zexy fan website and the Zexy Creator app. By creating an account or using Zexy you agree to them and to our <Link href="/community-guidelines">Community Guidelines</Link>. The <Link href="/privacy-policy">Privacy Policy</Link> explains how we use your data. If you publish on Zexy, the <Link href="/creator-terms">Creator Terms</Link> apply too.</p>
           </>,
         ],
         [
           "2. Your account",
           <>
-            <p>
-              You must be at least 18 and give accurate details. Accounts are personal: you are responsible for what
-              happens on yours and for keeping your Google account secure. Tell us quickly if you think someone else is
-              using it.
-            </p>
-            <p>
-              If we have closed your account for breaking these terms, you may not open another without our permission.
-            </p>
+<List items={["You must be at least 18 and give accurate details.", "You sign in with Google. Keep that account secure, because whoever controls it controls your Zexy account.", "Accounts are personal. Do not share, sell or lend yours.", "A fan account can be signed in on one device at a time, and a creator account on up to five.", "Tell us quickly if you think someone else is using your account.", "If we closed your account for breaking these terms, do not open another without our permission."]} />
           </>,
         ],
         [
-          "3. Your content",
+          "3. What Zexy is",
           <>
-            <p>
-              You own what you post. You allow us to store, process and show it so that Zexy can work as intended, for
-              as long as it is on Zexy. This includes making smaller copies, converting video and showing posts to the
-              people you choose. You must have the rights to everything you post, and the consent of everyone shown in
-              it.
-            </p>
+<p>Zexy gives creators tools to publish posts, run memberships, go live, exchange messages with subscribers and show products. Creators decide what they publish. We do not check posts before they appear, and we act when something is reported or we learn of it in another way.</p>
           </>,
         ],
         [
-          "4. Other people's content",
+          "4. Your content",
           <>
-            <p>
-              A membership lets you view a creator’s content on Zexy for your own personal use. It does not give you any
-              right to copy, record, reshare, sell or publicly show it. Zexy’s own name, logo, design and software
-              belong to us.
-            </p>
+<p>You own what you post. You give us a free, worldwide permission to store, copy, convert and show it, only so that Zexy can work, such as making smaller images, converting video and showing a post to the people you chose. The permission ends when the content is deleted, apart from short-lived backups and anything the law requires us to keep.</p><p>You must have the rights to everything you post, and the consent of everyone who can be recognised in it.</p>
           </>,
         ],
         [
-          "5. What is not allowed",
+          "5. Memberships",
           <>
-            <List
-              items={[
-                "Any sexual or exploitative content involving minors. We remove it and report it to the authorities.",
-                "Pornography or sexually explicit content, and offering sexual services.",
-                "Private or intimate images shared without consent, including edited or AI-generated ones.",
-                "Harassment, hate, threats, or content that promotes violence or self-harm.",
-                "Pretending to be someone else, scams, spam and misleading offers.",
-                "Content that infringes copyright or breaks any law.",
-                "Copying, recording or resharing a creator's content without permission.",
-                "Trying to break, overload, scrape or get around the security of Zexy.",
-              ]}
-            />
-            <p>
-              The <Link href="/community-guidelines">Community Guidelines</Link> explain these in more detail.
-            </p>
+<p>A membership opens a creator’s subscriber posts, subscriber lives and messages for the number of days shown on the plan. It is for you alone, for personal viewing. You may not copy, record, reshare, sell or publicly show a creator’s content. Creators may put a watermark with your Zexy name over it.</p><p>A creator can change or stop a plan, or block a fan. We do not promise that a creator will post or reply.</p>
           </>,
         ],
         [
-          "6. Reports and enforcement",
+          "6. Messages and live streams",
           <>
-            <p>
-              You can report a post or account inside Zexy, or write to <Mail />. We review reports and may remove
-              content or suspend or delete accounts that break these terms or the law. If you think we made a mistake,
-              write to us and we will look again. The steps and time limits are in{" "}
-              <Link href="/grievance-redressal">Grievance Redressal</Link>.
-            </p>
+<p>Fans need an active membership to message a creator. Either person can delete messages, and deleting one removes it for both. Lives may be open to everyone or to subscribers. Creators can remove comments and viewers must follow the same rules as everywhere else on Zexy.</p>
           </>,
         ],
         [
-          "7. Copyright complaints",
-          <p key="p">
-            Follow our <Link href="/copyright-policy">Copyright Policy</Link>.
-          </p>,
-        ],
-        [
-          "8. Memberships and payments",
+          "7. What is not allowed",
           <>
-            <p>
-              Paid features are not available yet, and joining a creator is free. We will publish prices, payment and
-              refund terms before they start. Until then the{" "}
-              <Link href="/refund-policy">Refund and Cancellation Policy</Link> explains how things stand.
-            </p>
+<List items={["Sexual or exploitative content involving minors. We remove it and report it to the authorities.", "Pornography or sexually explicit content, and offering or asking for sexual services.", "Private or intimate images shared without consent, including edited or AI-generated ones.", "Harassment, hate, threats, or content that promotes violence, terrorism or self-harm.", "Pretending to be someone else, scams, spam and misleading offers.", "Realistic AI-made content that is not labelled.", "Content that infringes someone's rights or breaks any law.", "Copying, recording or resharing a creator's content without permission.", "Trying to break, overload, scrape or get around the security or access limits of Zexy."]} /><p>The <Link href="/community-guidelines">Community Guidelines</Link> explain these in more detail.</p>
           </>,
         ],
         [
-          "9. Services from others",
+          "8. Reports and enforcement",
           <>
-            <p>
-              Zexy uses services such as Google sign-in, and people may post links to other sites. Those services have
-              their own terms, and we are not responsible for them.
-            </p>
+<p>Report a post or account inside Zexy, or write to <Mail />. A person reviews every report. Depending on how serious it is, we may remove content, end a live, or suspend or close an account. If you think we made a mistake, write to us and we will look again. The steps and time limits are in <Link href="/grievance-redressal">Grievance Redressal</Link>, and copyright complaints follow our <Link href="/copyright-policy">Copyright Policy</Link>.</p>
           </>,
         ],
         [
-          "10. Leaving Zexy",
+          "9. Payments",
           <>
-            <p>
-              You can <Link href="/delete-account">delete your account</Link> at any time. We may suspend or end your
-              access if you break these terms, if the law requires it or if we stop running Zexy. If we stop running it,
-              we will give you reasonable notice where we can.
-            </p>
+<p>Zexy is free today. Paid memberships, tips, product sales and payouts are not available. Before they start we will publish prices and terms, and nothing will be charged unless you agree. See the <Link href="/refund-policy">Refund and Cancellation Policy</Link>.</p>
           </>,
         ],
         [
-          "11. Our responsibility",
+          "10. Products",
           <>
-            <p>
-              Creators, not Zexy, are responsible for what they post. We provide Zexy as it is and cannot promise that
-              it will always be available or free of errors. To the extent the law allows, we are not liable for
-              indirect losses. Nothing here limits rights you have by law.
-            </p>
+<p>Products on profiles are for display only. We are not the seller, and we do not take orders or deliver anything. If you buy from a creator elsewhere, that deal is between the two of you.</p>
           </>,
         ],
         [
-          "12. Your responsibility",
+          "11. Our name and software",
           <>
-            <p>
-              If someone makes a claim against us because of content you posted, or because you broke these terms or the
-              law, you agree to cover the reasonable losses and costs that result.
-            </p>
+<p>The Zexy name, logo, design and software belong to us or our licensors. You may use the service, but not copy, resell or take apart the software, except where the law allows it.</p>
           </>,
         ],
         [
-          "13. Changes, law and contact",
+          "12. Services from others",
           <>
-            <p>
-              We will post changes here and update the date above. If a change matters to you, we will take reasonable
-              steps to tell you. If one part of these terms cannot be enforced, the rest still applies.
-            </p>
-            <p>The laws of India apply, and Indian courts have jurisdiction.</p>
-            <p>
-              Questions and complaints: {COMPANY}, {ADDRESS}. Email: <Mail />
-            </p>
+<p>Zexy relies on services such as Google sign-in, and people may link to other sites. Those services have their own terms, and we are not responsible for them.</p>
+          </>,
+        ],
+        [
+          "13. Leaving or being removed",
+          <>
+<p>You can <Link href="/delete-account">delete your account</Link> at any time. We may suspend or end your access if you break these terms, if the law requires it or if we stop running Zexy. We will tell you why unless the law prevents it. If we close Zexy, we will give reasonable notice where we can, so you can save your work.</p>
+          </>,
+        ],
+        [
+          "14. Our responsibility",
+          <>
+<p>People who post are responsible for what they post. We provide Zexy as it is, and cannot promise that it will always be available, free of errors or safe from copying. To the extent the law allows, we are not liable for indirect losses, lost income or lost content, so keep your own copies. Nothing here limits rights the law gives you, or our responsibility where the law does not allow it to be limited.</p>
+          </>,
+        ],
+        [
+          "15. Your responsibility",
+          <>
+<p>If someone makes a claim against us because of content you posted, or because you broke these terms or the law, you agree to cover the reasonable losses and costs that result.</p>
+          </>,
+        ],
+        [
+          "16. Changes, law and contact",
+          <>
+<p>We will post changes here and update the date above. We will tell you about important changes before they apply. If you do not agree, you can delete your account. If one part of these terms cannot be enforced, the rest still applies.</p><p>The laws of India apply, and Indian courts have jurisdiction. Please write to us first, since most problems can be settled that way.</p><p>{COMPANY}, {ADDRESS}. Email: <Mail /></p>
           </>,
         ],
       ]}
