@@ -192,6 +192,7 @@ svg {
   background: #000;
   color: #fff;
   font: 600 1.2rem/1.1 var(--display), system-ui, sans-serif;
+  white-space: nowrap;
   text-decoration: none;
 }
 .store.fan > img {
@@ -1115,8 +1116,13 @@ svg {
 }
 .foot .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 36px 28px;
+}
+@media (min-width: 1180px) {
+  .foot .grid {
+    grid-template-columns: 200px repeat(5, minmax(0, 1fr));
+  }
 }
 .foot h2 {
   color: #fff;
