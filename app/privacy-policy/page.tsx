@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
 ["What you do: memberships, likes, saved items, posts you open, live streams you join, when you sign in and out, and changes to your account, settings and posts. For messages, this history records that you sent, edited or deleted one and to whom, never the text.", "To give you access, show creators how their fans take part, and keep a history of activity."],
 ["Device and login data: IP address, device and browser type, login times and notification tokens.", "To keep accounts secure, show your active sessions and send notifications."],
 ["Public follower counts and profile details from social accounts you link.", "To show them on your creator profile."],
-["Reports and complaints, sent by you or about you, and messages to our support team.", "To review them, prevent abuse and reply. When an urgent report arrives, our team gets an alert that says only how many are waiting."],
+["Reports and complaints, sent by you or about you, and messages to our support team.", "To review them, prevent abuse and reply."],
 ]} /><p>If you do not give the required details, we cannot complete your account. Please do not put sensitive information, such as identity documents or health details, in posts or messages.</p>
           </>,
         ],
